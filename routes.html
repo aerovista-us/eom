@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Routes - AeroVista Founder Site</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html"><div class="brand-badge"><svg viewBox="0 0 24 24" fill="none"><path d="M5 17l7-10 7 10H5z" stroke="#6ab7ff" stroke-width="1.8"/><path d="M12 7v8" stroke="#46d9cf" stroke-width="1.8"/></svg></div><div><div class="brand-title">AeroVista Founder Site</div><div class="brand-sub">Canonical routes and overlap</div></div></a>
+      <nav class="topnav"><a href="index.html">Home</a><a href="architecture.html">Architecture</a><a class="active" href="routes.html">Routes</a><a href="systems.html">Systems</a><a href="roadmap.html">Roadmap</a><a href="bytecast.html">ByteCast</a><a href="report.html">Report</a><a href="sources.html">Sources</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <article class="panel hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> Route truth</div>
+        <h1>Canonical now, legacy by exception.</h1>
+        <p class="lead">This page consolidates the preferred private and public routes, the shared identity center, the two portfolio surfaces, the known overlap items, and the search-friendly route matrix for weekly ops reviews. It also carries the deployment-board discipline: review the real doors, label the side doors, and only retire paths after validation and rollback notes exist.</p>
+        <div class="search-box">
+          <input id="routeSearch" type="text" placeholder="Search routes, tools, ports, or notes" />
+          <a class="pill-link" href="#table">Jump to full table</a>
+        </div>
+      </article>
+      <article class="panel card-pad">
+        <div class="stats-grid">
+          <div class="stat"><strong>40</strong><span>Running services in live inventory</span></div>
+          <div class="stat"><strong>21</strong><span>Still host-bound</span></div>
+          <div class="stat"><strong>4</strong><span>Identity-wired private surfaces</span></div>
+          <div class="stat"><strong>2</strong><span>Live portfolio views</span></div>
+        </div>
+        <div style="margin-top:14px" class="progress"><span></span></div>
+      </article>
+    </section>
+
+    <section class="section">
+      <article class="card commentary-card">
+        <div class="commentary-kicker">Plain-English Story Mode</div>
+        <div id="routesQuickBrief" class="commentary-copy">
+          <p>Once upon a very recent time, finding the right route sometimes felt like a scavenger hunt hosted by a genius with too many tabs open.</p>
+          <p>If you like maps more than mystery novels, this page is your friend. Official doors are official now. Surprise ports are on notice. The shell is the main hallway, AVCC is the operations desk, and the portfolio has both a wall-map view and a closer inspection room.</p>
+          <p>The goal from here is beautifully boring navigation: less treasure hunt, less tribal memory, more "of course that is where it lives." If a route is marked target, that means planned, not promised. If a route is unhealthy, that is the internet politely clearing its throat.</p>
+        </div>
+        <div class="hero-actions audio-bar">
+          <button class="btn primary" data-speak="#routesQuickBrief" data-speak-style="commentary">Play route commentary</button>
+        </div>
+        <p class="commentary-note">The goal is fewer mystery links and fewer moments of "Wait, which tab was the real one?"</p>
+      </article>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><div><h2>Primary route cards</h2><p>Use these as the default mental model and launcher targets.</p></div></div>
+      <div class="route-grid">
+        <article class="route-card"><div class="tag-row"><span class="tag good">Live canonical</span><span class="tag blue">Internal</span></div><h3>Shell</h3><p>Primary operator entry point.</p><div class="route-url">https://shell.aerocoreos.com</div></article>
+        <article class="route-card"><div class="tag-row"><span class="tag good">Live canonical</span><span class="tag blue">Internal</span></div><h3>AVCC</h3><p>Main internal command center and module hub.</p><div class="route-url">https://avcc.aerocoreos.com</div></article>
+        <article class="route-card"><div class="tag-row"><span class="tag good">Live shared identity</span><span class="tag blue">AVCC</span></div><h3>Identity Center</h3><p>Shared operator identity, profile, and badge surface.</p><div class="route-url">https://avcc.aerocoreos.com/?tab=identity</div></article>
+        <article class="route-card"><div class="tag-row"><span class="tag good">Live canonical</span><span class="tag blue">Infra</span></div><h3>Traefik Dashboard</h3><p>Private infra dashboard behind Access.</p><div class="route-url">https://traefik.aerocoreos.com</div></article>
+        <article class="route-card"><div class="tag-row"><span class="tag good">Preferred route</span><span class="tag rose">Ops Apps</span></div><h3>Business Suite</h3><p>Internal suite for records, tasks, invoices, and projects.</p><div class="route-url">https://avcc.aerocoreos.com/business-suite/</div></article>
+        <article class="route-card"><div class="tag-row"><span class="tag good">Routed runtime</span><span class="tag blue">Planner</span></div><h3>NXCal</h3><p>Private planning lane and calendar surface.</p><div class="route-url">https://avcc.aerocoreos.com/NXCal/</div></article>
+        <article class="route-card"><div class="tag-row"><span class="tag good">Live broad board</span><span class="tag rose">Portfolio</span></div><h3>Shell Portfolio</h3><p>Wide discovery and runtime inventory board kept online on purpose.</p><div class="route-url">https://shell.aerocoreos.com/portfolio/</div></article>
+        <article class="route-card"><div class="tag-row"><span class="tag good">Live structured review</span><span class="tag rose">Portfolio</span></div><h3>AVCC Portfolio</h3><p>Structured portfolio review app for deeper operational decisions.</p><div class="route-url">https://avcc.aerocoreos.com/?tab=portfolio</div></article>
+      </div>
+    </section>
+
+    <section class="section" id="table">
+      <div class="section-head"><div><h2>Domain and route tracking</h2><p>Searchable matrix adapted from the deployment board and founder map.</p></div></div>
+      <div class="card card-pad table-wrap">
+        <table>
+          <thead><tr><th>Domain / Route</th><th>Purpose</th><th>Audience</th><th>Status</th><th>Next safe move</th><th>Owner</th></tr></thead>
+          <tbody>
+            <tr data-route-row><td>shell.aerocoreos.com</td><td>Primary shell entry</td><td>Internal operators</td><td class="status-good">Live canonical</td><td>Keep as default launch point and remove direct-port habits</td><td>Platform</td></tr>
+            <tr data-route-row><td>avcc.aerocoreos.com</td><td>Command center / backend</td><td>Internal operators</td><td class="status-good">Live canonical</td><td>Keep as module hub</td><td>Platform</td></tr>
+            <tr data-route-row><td>avcc.aerocoreos.com/?tab=identity</td><td>Shared identity center</td><td>Internal operators</td><td class="status-good">Live shared identity</td><td>Seed badge definitions and operator roles here first</td><td>Platform</td></tr>
+            <tr data-route-row><td>traefik.aerocoreos.com</td><td>Private infra dashboard</td><td>Infra/admin</td><td class="status-good">Live canonical</td><td>Keep behind Access and document ownership</td><td>Infra</td></tr>
+            <tr data-route-row><td>avcc.aerocoreos.com/business-suite/</td><td>Business Suite</td><td>Internal operators</td><td class="status-good">Live identity-wired route</td><td>Use identity center link and deepen Biz to NXCal context</td><td>Ops Apps</td></tr>
+            <tr data-route-row><td>shell.aerocoreos.com/business-suite/</td><td>Shell launch path for Business Suite</td><td>Internal operators</td><td class="status-good">Live embedded route</td><td>Keep as operator launch path and validate same-origin behaviors</td><td>Ops Apps</td></tr>
+            <tr data-route-row><td>avcc.aerocoreos.com/NXCal/</td><td>NXCal planner lane</td><td>Internal operators</td><td class="status-info">Routed runtime live</td><td>Run final acceptance and retire 5208/5209</td><td>Platform</td></tr>
+            <tr data-route-row><td>avcc.aerocoreos.com/training/</td><td>AVCC Training admin and reporting</td><td>Internal operators</td><td class="status-good">Live identity + badge read path</td><td>Use for private training ops while broader auth policy is defined</td><td>Training</td></tr>
+            <tr data-route-row><td>shell.aerocoreos.com/portfolio/</td><td>Portfolio discovery and runtime board</td><td>Internal operators</td><td class="status-good">Live broad board</td><td>Keep online and continue feeding runtime inventory and curated catalog</td><td>Portfolio</td></tr>
+            <tr data-route-row><td>avcc.aerocoreos.com/?tab=portfolio</td><td>Structured portfolio review</td><td>Internal operators</td><td class="status-good">Live structured review</td><td>Use for deeper keep / fix / fund / archive review</td><td>Portfolio</td></tr>
+            <tr data-route-row><td>n8n.aerocoreos.com</td><td>Internal automation path</td><td>Internal operators</td><td class="status-good">Live private canonical</td><td>Reference only through private hostname</td><td>Automation</td></tr>
+            <tr data-route-row><td>training.aerovista.us</td><td>Public training front door</td><td>Public / learner</td><td class="status-good">Public live</td><td>Keep as the onboarding and shareable learning entry</td><td>Training</td></tr>
+            <tr data-route-row><td>bytecast.aerovista.us</td><td>Immersive learner route</td><td>Public / learner</td><td class="status-warn">Target route</td><td>Treat as planned learner experience rather than current public default</td><td>Training</td></tr>
+            <tr data-route-row><td>api.aerovista.us</td><td>Approved public API surface</td><td>Public / internet</td><td class="status-warn">Needs repair</td><td>Fix redirect loop before calling this public canonical</td><td>Platform</td></tr>
+            <tr data-route-row><td>stats.aerocoreos.com</td><td>Analytics route</td><td>Controlled public/internal</td><td class="status-warn">Route unhealthy</td><td>Repair edge behavior or relabel as planned</td><td>Analytics</td></tr>
+            <tr data-route-row><td>aerovista-us.web.app</td><td>Branding site</td><td>Public</td><td class="status-good">Public live</td><td>Align with broader public plane</td><td>Brand</td></tr>
+            <tr data-route-row><td>aerovista-rydesync.web.app</td><td>RydeSync public surface</td><td>Public</td><td class="status-info">Public live</td><td>Keep outside the private wall</td><td>Product</td></tr>
+            <tr data-route-row><td>5208 / 5209</td><td>Old NXCal direct ports</td><td>Internal only</td><td class="status-bad">Overlap / retire</td><td>Retire after acceptance passes on routed NXCal</td><td>Platform</td></tr>
+            <tr data-route-row><td>3001 / 3003 / 8083 / 3010 habits</td><td>Old direct-bind model</td><td>Internal only</td><td class="status-bad">Retire mentally + operationally</td><td>Update docs, bookmarks, and launchers</td><td>All owners</td></tr>
+            <tr data-route-row><td>Other raw ports</td><td>Unnormalized internal tools</td><td>Internal only</td><td class="status-warn">Needs sweep</td><td>Create one route and retirement list for remaining host-bound services</td><td>Infra</td></tr>
+            <tr data-route-row><td>5302 / 5303 / 5304</td><td>EchoVerse media stack</td><td>Internal / founder utility</td><td class="status-warn">Still host-port based</td><td>Decide whether to route or preserve as controlled utility</td><td>Media</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section cols-2-equal">
+      <article class="card card-pad">
+        <div class="section-head"><div><h2>Weekly Route Review Script</h2><p>The simple meeting rhythm pulled forward from the deployment board.</p></div></div>
+        <ul class="list">
+          <li>What moved to a canonical route this week?</li>
+          <li>What still depends on direct ports or old launch habits?</li>
+          <li>Which public surfaces are genuinely ready for branded use?</li>
+          <li>Which private surfaces still need Access validation, same-origin checks, or owner notes?</li>
+          <li>What can be retired next week without creating a surprise rescue mission?</li>
+        </ul>
+      </article>
+      <article class="card card-pad">
+        <div class="section-head"><div><h2>Retirement Discipline</h2><p>The route map stays trustworthy only if these rules are boringly consistent.</p></div></div>
+        <ul class="list">
+          <li>Do not retire a legacy path before the replacement is used by a real operator.</li>
+          <li>Do not mark a route canonical if it still depends on tribal memory or a hidden caveat.</li>
+          <li>Do not add a new hostname when an AVCC or shell-routed path should exist instead.</li>
+          <li>Do not let bookmarks, docs, and launchers keep pointing at side doors after the front door is open.</li>
+          <li>Do not confuse "still running" with "still preferred."</li>
+        </ul>
+      </article>
+    </section>
+
+    <div class="footer">Route matrix package - Generated <span data-generated></span></div>
+  </main>
+  <script src="assets/app.js"></script>
+</body>
+</html>

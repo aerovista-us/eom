@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>End-of-Week Founder Report — HTML</title>
+  <meta name="color-scheme" content="dark light" />
+  <style>
+    :root {
+      --bg: #06070a;
+      --bg2: #0a0d11;
+      --panel: rgba(15, 18, 24, 0.92);
+      --panel-2: rgba(19, 24, 31, 0.94);
+      --text: #eef2fb;
+      --muted: #a5afc2;
+      --line: rgba(255,255,255,0.08);
+      --teal: #2a8c91;
+      --rose: #9b4162;
+      --gold: #c0972b;
+      --good: #57a373;
+      --shadow: 0 18px 52px rgba(0,0,0,0.38);
+      --radius: 22px;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1100px 760px at 8% -10%, rgba(155,65,98,.22), transparent 58%),
+        radial-gradient(900px 720px at 100% 0%, rgba(42,140,145,.16), transparent 54%),
+        linear-gradient(180deg, #030406 0%, #07090c 36%, #0a0d11 100%);
+      line-height: 1.65;
+    }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 28px 18px 44px; }
+    .hero {
+      background: linear-gradient(180deg, rgba(18,22,29,.92), rgba(10,13,17,.96));
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      padding: 24px 22px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.14), transparent);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.03);
+    }
+    .eyebrow .dot { width: 8px; height: 8px; border-radius: 999px; background: var(--good); display: inline-block; }
+    h1 { margin: 14px 0 6px; font-size: clamp(30px, 5vw, 44px); line-height: 1.08; }
+    .subtitle { color: var(--muted); font-size: 14px; max-width: 880px; }
+    .meta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid var(--line);
+    }
+    .content {
+      margin-top: 16px;
+      background: linear-gradient(180deg, rgba(16,20,26,.94), rgba(10,13,18,.97));
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      padding: 8px 0;
+      overflow: hidden;
+      position: relative;
+    }
+    .content::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.12), transparent);
+    }
+    article { padding: 6px 22px 24px; }
+    h1, h2, h3, h4 { color: #f6f8fd; scroll-margin-top: 18px; }
+    article h1 { display: none; }
+    article h2 { margin: 26px 0 10px; font-size: 24px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.06); }
+    article h3 { margin: 22px 0 8px; font-size: 18px; color: #dfe7f8; }
+    article h4 { margin: 18px 0 8px; font-size: 15px; color: #d2def4; }
+    p { margin: 10px 0; color: var(--text); }
+    strong { color: #ffffff; }
+    ul, ol { margin: 10px 0 12px 0; padding-left: 22px; }
+    li { margin: 5px 0; }
+    hr { border: 0; border-top: 1px solid rgba(255,255,255,.08); margin: 24px 0; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: .94em;
+      color: #f7f2d2;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.07);
+      padding: .14em .42em;
+      border-radius: 10px;
+      word-break: break-word;
+    }
+    pre {
+      overflow: auto;
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(0,0,0,.24);
+      border: 1px solid rgba(255,255,255,.07);
+    }
+    blockquote {
+      margin: 16px 0;
+      padding: 10px 14px;
+      border-left: 3px solid rgba(42,140,145,.9);
+      background: rgba(255,255,255,.03);
+      color: #d8e2f3;
+      border-radius: 0 14px 14px 0;
+    }
+    a { color: #9cd8db; }
+    .footer { color: var(--muted); font-size: 12px; margin-top: 14px; text-align: center; }
+    @media (max-width: 700px) {
+      .wrap { padding: 16px 12px 28px; }
+      .hero { padding: 18px 16px; border-radius: 22px; }
+      article { padding: 2px 16px 18px; }
+      .content { border-radius: 22px; }
+      article h2 { font-size: 21px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="eyebrow"><span class="dot"></span> Founder-level weekly rollup</div>
+      <h1>End-of-Week Founder Report</h1>
+      <div class="subtitle">Week Ending March 28, 2026 — standalone HTML version for sharing, review, and internal ops reference.</div>
+      <div class="meta">
+        <span class="chip">AeroVista / NXCore / AeroCoreOS</span>
+        <span class="chip">Week ending March 28, 2026</span>
+        <span class="chip">HTML artifact</span>
+      </div>
+    </section>
+
+    <section class="content">
+      <article>
+        <h1 id="end-of-week-founder-report">End-of-Week Founder Report</h1>
+<h2 id="week-ending-march-28-2026">Week Ending March 28, 2026</h2>
+<p><strong>Scope:</strong> Founder-level rollup across AeroVista, NXCore, AeroCoreOS, AVCC, Business Suite, reporting, SOT portfolio work, and NXCal. <strong>Excluded:</strong> home buying, selling, foreclosure, investor/property negotiation, comps, and related real-estate transaction work.</p>
+<hr />
+<h2 id="1-executive-summary">1) Executive Summary</h2>
+<p>This week produced the strongest structural reset in the current AeroVista cycle.</p>
+<p>The most important change is that the operating model is no longer centered on raw host ports and improvised access. The company now has a real private operator surface under <code>aerocoreos.com</code>, with Cloudflare Access acting as the enforcement wall and AVCC, AeroCoreOS shell, Business Suite, and NXCal now participating in that private path. The work did not finish everything, but it moved the company from fragile intent into a usable internal operating lane.</p>
+<p>At the same time, the reporting backbone, SOT portfolio rollup path, and Business Suite execution surface all became materially more real. That matters because AeroVista is not just becoming safer; it is becoming easier to run.</p>
+<p>The founder-level read is simple:</p>
+<ul>
+<li>the private operating wall now exists,</li>
+<li>the public/private boundary is clearer,</li>
+<li>Business Suite is inside the wall,</li>
+<li>NXCal now has a real routed runtime,</li>
+<li>reporting and portfolio review are no longer just concepts,</li>
+<li>and the remaining work is normalization, overlap retirement, and backup maturity.</li>
+</ul>
+<p>This is a major stabilization milestone.</p>
+<hr />
+<h2 id="2-what-changed-this-week">2) What Changed This Week</h2>
+<h2 id="a-the-domain-boundary-became-real">A. The domain boundary became real</h2>
+<p>A clear north-star split was established and then materially executed:</p>
+<ul>
+<li><code>aerovista.us</code> = public brand and product surface</li>
+<li><code>aerocoreos.com</code> = private operating surface</li>
+</ul>
+<p>This is more than naming. It creates a working rule for exposure decisions, access control, service promotion, and future architecture cleanup.</p>
+<h3 id="founder-meaning">Founder meaning</h3>
+<p>This reduces ambiguity. The team no longer has to ask whether an operator surface should be public just because it has a browser UI. The answer is now much clearer: if it helps run the company, it belongs behind the private wall.</p>
+<hr />
+<h2 id="b-the-private-operating-surface-is-now-live">B. The private operating surface is now live</h2>
+<p>The following private routes are now treated as the real operator model:</p>
+<ul>
+<li><code>https://shell.aerocoreos.com</code></li>
+<li><code>https://avcc.aerocoreos.com</code></li>
+<li><code>https://traefik.aerocoreos.com</code></li>
+<li><code>https://avcc.aerocoreos.com/business-suite/</code></li>
+<li><code>https://avcc.aerocoreos.com/NXCal/</code></li>
+</ul>
+<p>Cloudflare Access is now the enforcement boundary for these routes.</p>
+<h3 id="founder-meaning-2">Founder meaning</h3>
+<p>This is the single biggest infrastructure-level win of the week. It means internal operations are now being shaped intentionally instead of being exposed by convenience.</p>
+<hr />
+<h2 id="c-key-direct-bind-retirements-were-completed">C. Key direct-bind retirements were completed</h2>
+<p>The most important shared-system side doors were retired from their prior direct-port posture:</p>
+<ul>
+<li>shell direct <code>3003</code></li>
+<li>AVCC direct <code>3001</code></li>
+<li>Traefik dashboard direct <code>8083</code></li>
+<li>Business Suite direct <code>3010</code></li>
+</ul>
+<h3 id="founder-meaning-3">Founder meaning</h3>
+<p>This is the point where the system starts feeling like a platform instead of a lab bench.</p>
+<hr />
+<h2 id="d-aerocoreos-and-avcc-recovered-after-the-cutover">D. AeroCoreOS and AVCC recovered after the cutover</h2>
+<p>The cutover did not just create private routes; it forced cleanup of old assumptions.</p>
+<p>Work completed included:</p>
+<ul>
+<li>shell build values updated for private AVCC routing</li>
+<li>AVCC CORS corrected for <code>shell.aerocoreos.com</code></li>
+<li>AVCC proxy/embed handling fixed for <code>http-proxy-middleware@3</code></li>
+<li>frame-blocking headers corrected for AVCC private embed routes</li>
+<li>stale shell hydration fixed so old saved windows stop pinning raw IPs and retired ports</li>
+</ul>
+<h3 id="founder-meaning-4">Founder meaning</h3>
+<p>This matters because AeroCoreOS is supposed to be a durable shell, not a brittle demo. The recovery work made the shell more trustworthy as a real operating layer.</p>
+<hr />
+<h2 id="e-business-suite-moved-inside-the-wall-and-became-more-usable">E. Business Suite moved inside the wall and became more usable</h2>
+<p>Business Suite is now a private routed AVCC surface, not a raw-port sidecar.</p>
+<p>Current route:</p>
+<ul>
+<li><code>https://avcc.aerocoreos.com/business-suite/</code></li>
+</ul>
+<p>Major progress this week:</p>
+<ul>
+<li>direct <code>3010</code> retired</li>
+<li>AVCC-backed read model established for contacts, team, projects, tasks, and invoices</li>
+<li>global <code>Create</code> control added</li>
+<li>module-level create actions added</li>
+<li>empty-state create actions added</li>
+<li>create flows now persist into AVCC for task, contact, prospect, project, team, and invoice</li>
+<li>update persistence exists for major record types</li>
+<li>relationship linking and <code>Create and link</code> flows now persist into AVCC</li>
+<li>live verification through the Business Suite proxy passed for create/update flows on contact, task, project, team, and invoice</li>
+<li>local fallback remains in place when AVCC writes fail</li>
+</ul>
+<h3 id="founder-meaning-5">Founder meaning</h3>
+<p>This is one of the clearest signs that the ecosystem is getting operational. Business Suite is no longer just a visual module; it is becoming a real working surface for structured company data.</p>
+<h3 id="still-open">Still open</h3>
+<ul>
+<li>delete/archive UX</li>
+<li>unlink and richer relationship management</li>
+<li>stronger invoice/team validation</li>
+<li>browser-backed verification coverage</li>
+<li>work-order read-only integration from <code>WO__Processing</code></li>
+</ul>
+<hr />
+<h2 id="f-nxcal-crossed-from-concept-to-usable-routed-system">F. NXCal crossed from concept to usable routed system</h2>
+<p>NXCal now has two real surfaces:</p>
+<ol>
+<li>an embedded AVCC planner lane</li>
+<li>a standalone private route at <code>https://avcc.aerocoreos.com/NXCal/</code></li>
+</ol>
+<p>Progress completed:</p>
+<ul>
+<li>month, week, day, and timeline views</li>
+<li>event create/edit/delete</li>
+<li>task create/edit/delete and scheduling</li>
+<li>project create/edit for local NXCal projects</li>
+<li>AVCC business context visible inside NXCal</li>
+<li>same-origin handling normalized for AVCC and NXCal API calls</li>
+<li>root <code>Dockerfile</code> and <code>docker-compose.yml</code> added</li>
+<li>built frontend served by backend under <code>BASE_PATH=/NXCal</code></li>
+<li>Traefik private route added for <code>/NXCal</code></li>
+<li>Business Suite now links out to NXCal</li>
+</ul>
+<h3 id="founder-meaning-6">Founder meaning</h3>
+<p>NXCal is no longer just a calendar idea. It now behaves like a real planning surface connected to the operating stack.</p>
+<h3 id="still-open-2">Still open</h3>
+<ul>
+<li>operator acceptance pass on the private route</li>
+<li>retirement decision for legacy <code>5208</code> / <code>5209</code></li>
+<li>deeper Business Suite ↔ NXCal scheduling awareness</li>
+</ul>
+<hr />
+<h2 id="g-reporting-and-ops-backbone-became-usable">G. Reporting and ops backbone became usable</h2>
+<p>AVCC now has a more concrete reporting and operating posture.</p>
+<p>Added/established:</p>
+<ul>
+<li>shared ops snapshot generation</li>
+<li><code>Reports</code> now includes <code>EOD / EOW Dashboard</code></li>
+<li><code>Reports</code> now includes <code>Ops Board</code></li>
+<li>operational framing clarified:<ul>
+<li>AVCC work orders = system of action</li>
+<li>SOT manifests = system of governance</li>
+<li>report system = system of reporting</li>
+</ul>
+</li>
+</ul>
+<h3 id="founder-meaning-7">Founder meaning</h3>
+<p>This is big because it moves AeroVista closer to being measurable and steerable from inside its own stack.</p>
+<h3 id="still-open-3">Still open</h3>
+<ul>
+<li>stronger in-runtime report regeneration instead of mostly snapshot-read behavior</li>
+</ul>
+<hr />
+<h2 id="h-sot-portfolio-intelligence-became-real-enough-to-review">H. SOT portfolio intelligence became real enough to review</h2>
+<p>The portfolio/SOT lane made a major shift from concept to usable rollup.</p>
+<p>Completed:</p>
+<ul>
+<li><code>portfolio</code> block added to SOT template/schema</li>
+<li>registry builder upgraded to read nested metadata</li>
+<li><code>sot_rollup.py</code> created</li>
+<li>division and portfolio rollups generated</li>
+<li>major-root, second-batch, and NXCore-control portfolio blocks added</li>
+</ul>
+<p>Latest rollup state:</p>
+<ul>
+<li><code>project_count: 804</code></li>
+<li><code>division_count: 7</code></li>
+<li>lane counts:<ul>
+<li><code>fund: 4</code></li>
+<li><code>keep: 8</code></li>
+<li><code>fix: 5</code></li>
+<li><code>promote: 3</code></li>
+<li><code>unassigned: 784</code></li>
+</ul>
+</li>
+</ul>
+<h3 id="founder-meaning-8">Founder meaning</h3>
+<p>This is enough to start real portfolio review, screenshot-worthy review surfaces, and decision-making around keep/fix/fund/promote lanes. It is not yet enough to claim metadata maturity.</p>
+<hr />
+<h2 id="i-avcc-planning-artifacts-are-being-integrated-into-aerocoreos">I. AVCC planning artifacts are being integrated into AeroCoreOS</h2>
+<p>A separate but important shift happened at the shell level: planning work is not just sitting in AVCC docs anymore; it is being incorporated into AeroCoreOS.web.</p>
+<p>Integrated or advanced:</p>
+<ul>
+<li>auth mode selector in the shell Start Menu with local persistence</li>
+<li>Settings window content reflecting auth/installability state</li>
+<li>shell app registry expansion with <code>divisionSlug</code>, <code>laneUX</code>, and <code>capabilities</code></li>
+<li>Start Menu grouping by division lanes</li>
+<li>media continuity entries such as <code>echoverse-catalog</code> and <code>founders-map-v3</code></li>
+<li>more central URL resolution through <code>src/utils/apiConfig.js</code></li>
+<li>in-app install control and a dedicated internal <code>ACOS Settings</code> app</li>
+</ul>
+<h3 id="founder-meaning-9">Founder meaning</h3>
+<p>This is the beginning of AeroCoreOS maturing from launcher shell into governed operating surface.</p>
+<hr />
+<h2 id="3-what-was-true-earlier-in-the-week-vs-what-is-true-now">3) What Was True Earlier in the Week vs. What Is True Now</h2>
+<h2 id="start-of-thread-truth">Start-of-thread truth</h2>
+<p>At the start of the stabilization work:</p>
+<ul>
+<li><code>40</code> containers were running</li>
+<li><code>30</code> were publishing host ports</li>
+<li>direct database exposure existed on <code>5432</code> and <code>54333</code></li>
+<li>shell still had a direct <code>3003</code> bind</li>
+<li>AVCC still had a direct <code>3001</code> bind</li>
+<li>Traefik dashboard still exposed <code>8083</code></li>
+<li><code>api.insecure: true</code> was still present</li>
+<li><code>cloudflared</code> private routing was incomplete</li>
+<li>backup evidence was fragmented and restore proof incomplete</li>
+</ul>
+<h2 id="current-end-of-week-truth">Current end-of-week truth</h2>
+<p>By the end of the week:</p>
+<ul>
+<li>the private operating surface exists</li>
+<li>shell, AVCC, Traefik dashboard, and Business Suite are moved onto intentional private routes</li>
+<li>Cloudflare Access is the wall in front of the operating surface</li>
+<li>Business Suite and NXCal are now live routed systems instead of unfinished side lanes</li>
+<li>reporting and portfolio rollup work is functional enough to use</li>
+<li>the biggest remaining issues are overlap retirement, launcher normalization, and restore-tested backups</li>
+</ul>
+<hr />
+<h2 id="4-founder-level-strategic-implications">4) Founder-Level Strategic Implications</h2>
+<h2 id="1-aerovista-now-has-a-real-internal-wall">1. AeroVista now has a real internal wall</h2>
+<p>This is one of the most important shifts in the entire ecosystem. It changes the quality of future architecture decisions.</p>
+<h2 id="2-the-shell-is-getting-more-legitimate">2. The shell is getting more legitimate</h2>
+<p>AeroCoreOS is still not fully normalized, but it is now much closer to being the real control plane than a draft wrapper.</p>
+<h2 id="3-business-suite-is-becoming-operationally-meaningful">3. Business Suite is becoming operationally meaningful</h2>
+<p>It now has enough read/write and relationship behavior to matter.</p>
+<h2 id="4-nxcal-is-becoming-a-real-planning-lane">4. NXCal is becoming a real planning lane</h2>
+<p>It is no longer just backlog vision.</p>
+<h2 id="5-the-reporting-sot-combination-is-becoming-the-governance-layer">5. The reporting + SOT combination is becoming the governance layer</h2>
+<p>This is the beginning of actual portfolio intelligence instead of ad hoc memory and thread reconstruction.</p>
+<hr />
+<h2 id="5-remaining-risks-and-gaps">5) Remaining Risks and Gaps</h2>
+<h2 id="highest-value-unresolved-items">Highest-value unresolved items</h2>
+<h3 id="a-legacy-overlap-still-exists">A. Legacy overlap still exists</h3>
+<p>Still present as overlap rather than preferred path:</p>
+<ul>
+<li><code>nxcal-ui</code> on <code>5209</code></li>
+<li><code>nxcal-api</code> on <code>5208</code></li>
+<li><code>n8n</code> direct <code>5678</code></li>
+<li>some shell launch targets still tied to raw ports or legacy assumptions</li>
+</ul>
+<h3 id="b-restore-tested-backups-are-still-the-biggest-platform-safety-gap">B. Restore-tested backups are still the biggest platform safety gap</h3>
+<p>Routing and exposure improved materially, but restore proof is still not broad enough to claim full operational safety.</p>
+<h3 id="c-business-suite-nxcal-shared-context-is-still-shallow">C. Business Suite ↔ NXCal shared context is still shallow</h3>
+<p>The handoff exists, but not yet deep scheduling-aware synchronization.</p>
+<h3 id="d-reporting-regeneration-is-weaker-than-reporting-read-surfaces">D. Reporting regeneration is weaker than reporting read surfaces</h3>
+<p>The dashboards exist, but the refresh/regeneration path needs strengthening.</p>
+<h3 id="e-portfolio-metadata-is-still-early">E. Portfolio metadata is still early</h3>
+<p>The rollup exists, but <code>unassigned</code> is still dominant.</p>
+<hr />
+<h2 id="6-recommended-priorities-for-next-week">6) Recommended Priorities for Next Week</h2>
+<h2 id="priority-1-post-cutover-normalization">Priority 1 — Post-cutover normalization</h2>
+<p>Treat the platform as being in post-cutover normalization, not in architecture design.</p>
+<p>Focus:</p>
+<ul>
+<li>retire overlap</li>
+<li>normalize shell launch targets</li>
+<li>complete private-path acceptance passes</li>
+<li>finish n8n normalization</li>
+</ul>
+<h2 id="priority-2-backup-and-restore-proof">Priority 2 — Backup and restore proof</h2>
+<p>This is now the most important trust gap.</p>
+<p>Focus:</p>
+<ul>
+<li>define backup owner per critical service</li>
+<li>verify restore path per critical store</li>
+<li>record restore-tested dates</li>
+<li>build a broader baseline beyond pocketed backups</li>
+</ul>
+<h2 id="priority-3-nxcal-acceptance-and-overlap-retirement">Priority 3 — NXCal acceptance and overlap retirement</h2>
+<p>Focus:</p>
+<ul>
+<li>authenticated operator validation on <code>/NXCal/</code></li>
+<li>decision on retiring <code>5208</code> / <code>5209</code></li>
+<li>polish planning flows only after route/path trust is settled</li>
+</ul>
+<h2 id="priority-4-business-suite-depth">Priority 4 — Business Suite depth</h2>
+<p>Focus:</p>
+<ul>
+<li>delete/archive</li>
+<li>unlink/relink actions</li>
+<li>richer validation</li>
+<li>work-order read integration</li>
+<li>deeper NXCal-aware record linking</li>
+</ul>
+<h2 id="priority-5-portfolio-metadata-completion">Priority 5 — Portfolio metadata completion</h2>
+<p>Focus:</p>
+<ul>
+<li>classify more project roots</li>
+<li>reduce <code>unassigned</code></li>
+<li>use the current rollup to support founder review and lane decisions</li>
+</ul>
+<hr />
+<h2 id="7-suggested-founder-board-buckets-right-now">7) Suggested Founder Board Buckets Right Now</h2>
+<p>To keep the next pass clean, I would run the coming week in these five buckets:</p>
+<ul>
+<li><strong>Private Surface Normalization</strong></li>
+<li><strong>Backup / Restore Proof</strong></li>
+<li><strong>Business Suite Depth</strong></li>
+<li><strong>NXCal Acceptance + Retirement</strong></li>
+<li><strong>Portfolio Classification</strong></li>
+</ul>
+<p>That keeps the momentum aligned with the work already completed rather than pulling the stack back into broad exploratory mode.</p>
+<hr />
+<h2 id="8-founder-bottom-line">8) Founder Bottom Line</h2>
+<p>This week created a real step-change.</p>
+<p>AeroVista now has:</p>
+<ul>
+<li>a working private operating surface</li>
+<li>stronger exposure boundaries</li>
+<li>Business Suite inside the wall</li>
+<li>NXCal on a real routed path</li>
+<li>reporting surfaces that can actually be used</li>
+<li>a portfolio rollup path that can support founder review</li>
+<li>evidence that shell and platform planning are being absorbed into the real operating layer</li>
+</ul>
+<p>What remains is not “figure out the shape of the company.”
+What remains is:</p>
+<ul>
+<li>normalize the new shape,</li>
+<li>retire overlap,</li>
+<li>prove recovery,</li>
+<li>and keep filling in the governance layer.</li>
+</ul>
+<p>That is a much better place to scale from.</p>
+<hr />
+<h2 id="9-executive-snapshot">9) Executive Snapshot</h2>
+<p><strong>Week posture:</strong> major stabilization milestone</p>
+<p><strong>Biggest win:</strong> private <code>aerocoreos.com</code> operator surface is live and enforced</p>
+<p><strong>Best business outcome:</strong> Business Suite, reporting, and SOT rollup now work together as the beginning of a true operating/governance layer</p>
+<p><strong>Most important technical lift:</strong> shell/AVCC recovery and NXCal routed runtime</p>
+<p><strong>Largest remaining risk:</strong> restore-tested backup maturity</p>
+<p><strong>Most important next move:</strong> post-cutover normalization and overlap retirement</p>
+
+      </article>
+    </section>
+
+    <div class="footer">Generated from the latest EOW founder report markdown.</div>
+  </div>
+</body>
+</html>

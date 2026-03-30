@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Systems - AeroVista Founder Site</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html"><div class="brand-badge"><svg viewBox="0 0 24 24" fill="none"><path d="M5 17l7-10 7 10H5z" stroke="#6ab7ff" stroke-width="1.8"/><path d="M12 7v8" stroke="#46d9cf" stroke-width="1.8"/></svg></div><div><div class="brand-title">AeroVista Founder Site</div><div class="brand-sub">System maturity and ownership</div></div></a>
+      <nav class="topnav"><a href="index.html">Home</a><a href="architecture.html">Architecture</a><a href="routes.html">Routes</a><a class="active" href="systems.html">Systems</a><a href="roadmap.html">Roadmap</a><a href="bytecast.html">ByteCast</a><a href="report.html">Report</a><a href="sources.html">Sources</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <article class="panel hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> System-by-system read</div>
+        <h1>From tool sprawl to a stack that can be run.</h1>
+        <p class="lead">This page turns the founder materials into a single maturity map: what each core system does, where it now lives, how shared identity and portfolio review now work, and what still blocks full trust.</p>
+        <div class="hero-actions">
+          <button class="btn primary" data-speak="#systemsNarrative" data-speak-style="brief">Read summary aloud</button>
+          <a class="btn" href="roadmap.html">Open next-phase plan</a>
+        </div>
+        <div id="systemsNarrative" class="quote">The big win is not just that these tools exist. The big win is that they are now behaving more like one operating environment, with a real boundary, a shared identity path, and a clearer path toward consistent ownership.</div>
+      </article>
+      <article class="panel card-pad">
+        <div class="kpi-grid">
+          <div class="kpi"><strong>1</strong><span>Shared identity center</span></div>
+          <div class="kpi"><strong>4</strong><span>Identity-wired private surfaces</span></div>
+          <div class="kpi"><strong>2</strong><span>Live portfolio views</span></div>
+          <div class="kpi"><strong>40</strong><span>Running services in inventory</span></div>
+          <div class="kpi"><strong>21</strong><span>Still host-bound</span></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="section">
+      <article class="card commentary-card">
+        <div class="commentary-kicker">Plain-English Story Mode</div>
+        <div id="systemsQuickBrief" class="commentary-copy">
+          <p>This stack used to feel like a bunch of strong solo performers sharing a stage and hoping everyone remembered the set list.</p>
+          <p>This is the cast list now. Shell is the hallway map. AVCC is the control desk. Identity is the name-badge table. NXCal is the clock. Training is the tour guide who keeps new people from wandering into the broom closet and calling it strategy.</p>
+          <p>The good news is the building is real. The next goal is turning cooperation into policy: shared badges, cleaner authority, and fewer systems improvising their own little kingdoms.</p>
+        </div>
+        <div class="hero-actions audio-bar">
+          <button class="btn primary" data-speak="#systemsQuickBrief" data-speak-style="commentary">Play plain-English system tour</button>
+        </div>
+        <p class="commentary-note">This version is meant for humans, not for the tiny committee in your brain asking for five more tabs.</p>
+      </article>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><div><h2>Core systems maturity grid</h2><p>Use this as the founder-facing truth table for what is real now versus what is still incomplete.</p></div></div>
+      <div class="team-grid">
+        <article class="page-card">
+          <div class="tag-row"><span class="tag good">Primary control surface</span><span class="tag blue">Stable</span></div>
+          <h3>AeroCoreOS Shell</h3>
+          <p>The operator shell is now the preferred entry point instead of direct-port habits. It also exposes profile surfaces, reads identity through the shell-side AVCC proxy, and keeps the broad portfolio board visible as the wide discovery layer.</p>
+          <div class="route-url">shell.aerocoreos.com</div>
+        </article>
+        <article class="page-card">
+          <div class="tag-row"><span class="tag good">Backend hub</span><span class="tag blue">Stable</span></div>
+          <h3>AVCC</h3>
+          <p>Acts as control center, backend, reverse proxy, and module host. The identity center now lives here, with trusted edge identity coming in through Cloudflare Access.</p>
+          <div class="route-url">avcc.aerocoreos.com</div>
+        </article>
+        <article class="page-card">
+          <div class="tag-row"><span class="tag good">Identity layer</span><span class="tag blue">Live</span></div>
+          <h3>Shared Identity</h3>
+          <p>AVCC now has a real shared identity surface. Protected requests to <code>/api/identity/me</code> auto-provision local records, the first operator becomes admin, and the shell plus AVCC UI now surface that identity visibly instead of hiding it as backend trivia.</p>
+          <div class="route-url">avcc.aerocoreos.com/?tab=identity</div>
+        </article>
+        <article class="page-card">
+          <div class="tag-row"><span class="tag good">Protected edge</span><span class="tag blue">Live</span></div>
+          <h3>Traefik + Access</h3>
+          <p>The routing wall is no longer theory. The private plane now has a gate, and that gate is also feeding trusted operator identity into AVCC.</p>
+          <div class="route-url">traefik.aerocoreos.com</div>
+        </article>
+        <article class="page-card">
+          <div class="tag-row"><span class="tag warn">Operational layer</span><span class="tag blue">Emerging</span></div>
+          <h3>Business Suite</h3>
+          <p>Now inside the private plane and available through shell and AVCC. Core contacts, team, projects, tasks, and invoices now have AVCC-backed read/write behavior, global create flows, and create-and-link patterns instead of pure demo energy.</p>
+          <div class="route-url">/business-suite/ via shell + AVCC</div>
+        </article>
+        <article class="page-card">
+          <div class="tag-row"><span class="tag warn">Strategic</span><span class="tag rose">Early runtime</span></div>
+          <h3>NXCal</h3>
+          <p>The calendar and timeline layer now has a real routed runtime, operator identity card, month/week/day/timeline views, and task-plus-project scheduling flows. It behaves like a planning surface now, not a future promise.</p>
+          <div class="route-url">Identity-aware routed runtime</div>
+        </article>
+        <article class="page-card">
+          <div class="tag-row"><span class="tag warn">High leverage</span><span class="tag rose">Needs polish</span></div>
+          <h3>Reporting + SOT Rollups</h3>
+          <p>The reporting lane now has a clearer job split: AVCC work orders are the system of action, SOT manifests are the system of governance, and reports are the system of reporting. Shell portfolio reads live inventory beside curated rollups, while AVCC handles deeper structured review.</p>
+          <div class="route-url">shell /portfolio + AVCC ?tab=portfolio</div>
+        </article>
+        <article class="page-card">
+          <div class="tag-row"><span class="tag good">Automation backbone</span><span class="tag blue">Cut over</span></div>
+          <h3>n8n</h3>
+          <p>Now cut over to the private plane with Cloudflare Access enforcement. Strong example of how the new operating standard should work.</p>
+          <div class="route-url">n8n.aerocoreos.com</div>
+        </article>
+        <article class="page-card">
+          <div class="tag-row"><span class="tag warn">Human layer</span><span class="tag rose">Forming</span></div>
+          <h3>ByteCast / Training</h3>
+          <p>Still becoming the learner and team enablement surface. AVCC Training now reads identity and badge state, which makes the admin side materially more real even though the full one-login and full authorization-policy end-state is still ahead.</p>
+          <div class="route-url">training + bytecast target + AVCC badge-aware admin</div>
+        </article>
+        <article class="page-card">
+          <div class="tag-row"><span class="tag good">Validated</span><span class="tag blue">Recovery</span></div>
+          <h3>Backup / Restore</h3>
+          <p>The deeper restore drill passed. A restored SQLite copy booted a temporary AVCC instance on 127.0.0.1:3901, health returned OK, projects returned three records, and identity auto-provisioning worked before the temp container was removed.</p>
+          <div class="route-url">Restore drill passed on temporary AVCC instance</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><div><h2>What Became Materially Real</h2><p>The strongest founder-report details, translated into system terms.</p></div></div>
+      <div class="timeline">
+        <div class="item"><h3>Business Suite crossed from visual module to working surface</h3><p>Create, update, and relationship-link flows are now landing in AVCC for core records instead of pretending persistence would magically happen later.</p></div>
+        <div class="item"><h3>NXCal crossed from concept to planning lane</h3><p>Month, week, day, and timeline views now live on a real routed runtime with events, tasks, and local project scheduling in the loop.</p></div>
+        <div class="item"><h3>Reporting crossed from "interesting idea" to usable steering layer</h3><p>EOD/EOW dashboard, Ops Board framing, live runtime inventory, and SOT rollups now give founders something closer to an instrument panel than a vibes-based recap.</p></div>
+        <div class="item"><h3>Identity crossed from edge protection to operator context</h3><p>The same trusted edge identity now shows up inside AVCC, shell, Business Suite, NXCal, and training, which is exactly how shared systems stop acting like strangers.</p></div>
+      </div>
+    </section>
+
+    <section class="section cols-2-equal">
+      <article class="card card-pad">
+        <div class="section-head"><div><h2>What is already trustworthy</h2><p>The parts of the stack that now look like durable company infrastructure.</p></div></div>
+        <ul class="list">
+          <li>Cloudflare Access plus AVCC now provide a real shared identity read path.</li>
+          <li>Shell and AVCC form a coherent internal control layer with launcher and profile surfaces.</li>
+          <li>Business Suite, NXCal, and AVCC Training are wired into operator identity.</li>
+          <li>Portfolio review now has both a broad shell board and a structured AVCC review app.</li>
+          <li>The restore drill successfully validated a bootable recovered AVCC instance.</li>
+        </ul>
+      </article>
+      <article class="card card-pad">
+        <div class="section-head"><div><h2>What still prevents full trust</h2><p>These are the founder-level blockers to calling the environment fully normalized.</p></div></div>
+        <ul class="list">
+          <li>The one-login end-state is not complete across the app surface.</li>
+          <li>Badge definitions and app-by-app authorization policy still need enforcement work.</li>
+          <li>Twenty-one services are still host-bound in the live runtime inventory.</li>
+          <li>Legacy overlaps still exist beside preferred routes.</li>
+          <li>Training flow is directionally right but not fully normalized yet.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><div><h2>Founder decision rule</h2><p>A simple frame for prioritizing future work.</p></div></div>
+      <div class="timeline">
+        <div class="item"><h3>Seed real badge definitions first</h3><p>Use the new AVCC identity center to create durable badge meaning before access rules spread unevenly across modules.</p></div>
+        <div class="item"><h3>Enforce where it matters first</h3><p>Start badge-aware access in the modules that matter most instead of trying to force the full app surface into policy all at once.</p></div>
+        <div class="item"><h3>Keep portfolio dual-surface on purpose</h3><p>Let shell stay the wide runtime board while AVCC stays the structured review app. They solve different problems.</p></div>
+        <div class="item"><h3>Turn the restore drill into a routine</h3><p>The drill passed. Now make repeatable recovery validation part of normal operations.</p></div>
+      </div>
+    </section>
+
+    <footer class="footer">Systems page - AeroVista Founder Site - Generated package <span data-generated></span></footer>
+  </main>
+  <script src="assets/app.js"></script>
+</body>
+</html>

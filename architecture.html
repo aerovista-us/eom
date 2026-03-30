@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Architecture - AeroVista Founder Site</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html"><div class="brand-badge"><svg viewBox="0 0 24 24" fill="none"><path d="M5 17l7-10 7 10H5z" stroke="#6ab7ff" stroke-width="1.8"/><path d="M12 7v8" stroke="#46d9cf" stroke-width="1.8"/></svg></div><div><div class="brand-title">AeroVista Founder Site</div><div class="brand-sub">Architecture and operating model</div></div></a>
+      <nav class="topnav"><a href="index.html">Home</a><a class="active" href="architecture.html">Architecture</a><a href="routes.html">Routes</a><a href="systems.html">Systems</a><a href="roadmap.html">Roadmap</a><a href="bytecast.html">ByteCast</a><a href="report.html">Report</a><a href="sources.html">Sources</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <article class="panel hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> Canonical operating model</div>
+        <h1>Public and private now mean something.</h1>
+        <p class="lead">The most important architecture decision is no longer theoretical: AeroVista is the public experience plane, and AeroCoreOS is the private operating plane. This page keeps that split visible, along with the shared identity pattern, the portfolio split, and the related training structure.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="routes.html">Open routes matrix</a>
+          <a class="btn" href="roadmap.html">View phase plan</a>
+        </div>
+        <div class="quote" id="archQuote">Anything branded, public, learner-facing, client-facing, or shareable should land on AeroVista. Anything operational, administrative, sensitive, or internal should live on AeroCoreOS.</div>
+      </article>
+      <article class="panel card-pad center">
+        <div class="img-frame">
+          <img src="assets/app-clusters.svg" alt="Application clusters visual" />
+        </div>
+      </article>
+    </section>
+
+    <section class="section">
+      <article class="card commentary-card">
+        <div class="commentary-kicker">Plain-English Story Mode</div>
+        <div id="architectureQuickBrief" class="commentary-copy">
+          <p>There was a time when public and private were more like vibes than rules. Smart people could still get work done, but the building plan lived mostly in memory and habit.</p>
+          <p>Think of the company now like an actual building. Public stuff goes in the lobby. Private stuff goes behind the badge reader. Shared identity is the person at the desk who finally says, "Yes, I know who you are," instead of making every room invent its own clipboard.</p>
+          <p>The future goal is a platform where the outside feels welcoming, the inside feels controlled, and nobody has to perform archaeology to figure out which door was supposed to be official.</p>
+        </div>
+        <div class="hero-actions audio-bar">
+          <button class="btn primary" data-speak="#architectureQuickBrief" data-speak-style="commentary">Hear the no-jargon version</button>
+        </div>
+        <p class="commentary-note">This is the floor plan, not the wiring diagram.</p>
+      </article>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><div><h2>Why The Split Sticks</h2><p>Founder-map language translated into durable architectural logic.</p></div></div>
+      <div class="info-grid">
+        <article class="info-card">
+          <h3>If it runs the company, it stays inside</h3>
+          <p>The old question was, "Does it have a browser UI?" The better question is, "Does it help run the company?" If yes, it belongs behind the private wall.</p>
+        </article>
+        <article class="info-card">
+          <h3>Shared identity turns rooms into one building</h3>
+          <p>Identity is no longer a rumor passed between apps. AVCC now gives shell, Business Suite, NXCal, and training a shared operator read path.</p>
+        </article>
+        <article class="info-card">
+          <h3>Training follows the same physics</h3>
+          <p>The public learner welcome belongs on AeroVista. The admin, reporting, and badge-aware control layer belongs on AeroCoreOS. That split keeps teaching human and operations sane.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section cols-2-equal">
+      <article class="card card-pad">
+        <div class="section-head"><div><h2>Domain split</h2><p>The north-star rule that should shape future routing and cutover decisions.</p></div></div>
+        <div class="info-grid" style="grid-template-columns:1fr">
+          <article class="info-card">
+            <div class="tag-row"><span class="tag good">Public</span><span class="tag blue">Shareable</span></div>
+            <h3>AeroVista</h3>
+            <p>Use for public brand presence, product surfaces, learner experiences, approved public APIs, and customer-facing destinations.</p>
+            <div class="route-url">*.aerovista.us</div>
+          </article>
+          <article class="info-card">
+            <div class="tag-row"><span class="tag good">Private</span><span class="tag rose">Controlled</span></div>
+            <h3>AeroCoreOS</h3>
+            <p>Use for shell, AVCC, the identity center, dashboards, internal modules, admin surfaces, reporting, and all company-running tools.</p>
+            <div class="route-url">*.aerocoreos.com</div>
+          </article>
+        </div>
+      </article>
+      <article class="card card-pad">
+        <div class="section-head"><div><h2>Training split</h2><p>The human-system layer should follow the same architectural logic.</p></div></div>
+        <div class="timeline">
+          <div class="item"><h3>training.aerovista.us</h3><p>Main front door for learning and public-facing training discovery. This is the live public training entry.</p></div>
+          <div class="item"><h3>bytecast.aerovista.us</h3><p>Target immersive learner route. Treat it as the future experience lane, not the current public default.</p></div>
+          <div class="item"><h3>avcc.aerocoreos.com/training/</h3><p>Private admin, reporting, and training operations surface. It now reads shared identity and badge state.</p></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><div><h2>Boundary rules</h2><p>These rules keep the platform from drifting back toward accidental openness.</p></div></div>
+      <div class="phase-grid">
+        <article class="phase-card"><h3>Shared identity first</h3><p>Private modules should read operator identity from AVCC and Cloudflare Access before adding local auth islands.</p></article>
+        <article class="phase-card"><h3>No raw-port growth</h3><p>Stop adding new convenience paths that bypass the operating wall.</p></article>
+        <article class="phase-card"><h3>No hostname sprawl</h3><p>Do not create a new hostname unless it reduces confusion, improves security, or tells a clearer product story.</p></article>
+        <article class="phase-card"><h3>Keep public experiences public</h3><p>Learner, customer, and shareable product surfaces should stay on AeroVista unless there is a strong reason to break the rule.</p></article>
+        <article class="phase-card"><h3>Module-first private routing</h3><p>When possible, internal modules should route through AVCC or shell-based launch surfaces.</p></article>
+        <article class="phase-card"><h3>Two-surface portfolio model</h3><p>Keep shell portfolio as the wide runtime board and AVCC portfolio as the structured review app.</p></article>
+        <article class="phase-card"><h3>Validation before retirement</h3><p>Legacy paths stay only long enough to complete safe acceptance and rollback planning.</p></article>
+        <article class="phase-card"><h3>Recovery becomes routine</h3><p>The restore drill passed. Keep repeating it until recovery confidence is normal, not exceptional.</p></article>
+      </div>
+    </section>
+
+    <div class="footer">Generated <span data-generated></span></div>
+  </main>
+  <script src="assets/app.js"></script>
+</body>
+</html>

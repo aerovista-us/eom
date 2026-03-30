@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ByteCast | Domain Direction Brief</title>
+  <style>
+    :root{--bg:#09111d;--panel:#0f1728;--line:#20324f;--text:#ebf3ff;--muted:#9bb0c7;--accent:#38bdf8;--accent2:#8b5cf6;--good:#22c55e;--warn:#f59e0b}
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(circle at top,#10223f 0%,#0a1220 42%,#07101a 100%);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif}
+    .wrap{max-width:960px;margin:0 auto;padding:18px}
+    .hero,.card{background:rgba(15,23,40,.92);border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+    .hero{padding:22px;margin-bottom:18px}
+    .card{padding:18px;margin-bottom:16px}
+    h1,h2,h3{margin:0 0 10px}
+    p{color:var(--muted);line-height:1.6}
+    .pill{display:inline-block;padding:7px 12px;border-radius:999px;border:1px solid var(--line);font-size:12px;background:#0b1322}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .step{padding:14px;border:1px solid var(--line);border-radius:16px;background:#0c1423}
+    .tag{font-size:12px;color:#dcecff;background:#0b1322;border:1px solid var(--line);padding:6px 10px;border-radius:999px;display:inline-block;margin:4px 6px 0 0}
+    .controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    button{background:linear-gradient(90deg,var(--accent),var(--accent2));color:white;border:none;border-radius:12px;padding:11px 16px;font-weight:700;cursor:pointer}
+    .secondary{background:#0b1322;border:1px solid var(--line)}
+    .script{white-space:pre-wrap;background:#08101e;border:1px solid var(--line);border-radius:16px;padding:14px;color:#dcecff}
+    @media (max-width: 820px){.row{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="pill">ByteCast Team Brief • Progress + Direction</div>
+    <h1 style="margin-top:12px">We’ve crossed from open-tool sprawl into a real operating surface.</h1>
+    <p>The stack is no longer being held together by accidental openness. The private AeroCoreOS layer is real, key routed paths are live, and now the work shifts from raw building to normalization, safety, and clean separation between public experience and private operations.</p>
+    <div class="controls">
+      <button onclick="speakScript()">Read brief aloud</button>
+      <button class="secondary" onclick="toggleScript()">Show / Hide script</button>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="card">
+      <h2>What’s already true</h2>
+      <div class="step">
+        <h3>Private operating plane is live</h3>
+        <p>Shell, AVCC, Traefik, Business Suite, NXCal, and n8n now have a real private-side direction instead of living as scattered direct-port habits.</p>
+      </div>
+      <div class="step" style="margin-top:12px">
+        <h3>The model is now clear</h3>
+        <p><strong>AeroVista</strong> is the public experience plane. <strong>AeroCoreOS</strong> is the private operating plane.</p>
+      </div>
+      <div class="step" style="margin-top:12px">
+        <h3>Next growth lane</h3>
+        <p>Training, reporting, and portfolio intelligence should be shaped around that split instead of becoming another mixed surface.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>What still needs work</h2>
+      <div class="step">
+        <h3>Legacy overlap</h3>
+        <p>Some direct ports and old paths still exist beside the preferred private routes. Those need validation, retirement, and documentation.</p>
+      </div>
+      <div class="step" style="margin-top:12px">
+        <h3>Training destinations</h3>
+        <p>We still need the learner-facing training hub and the private training admin surface.</p>
+      </div>
+      <div class="step" style="margin-top:12px">
+        <h3>Restore proof</h3>
+        <p>Routing is stronger now, but backup and restore still need a real drill before we call the system safe and normalized.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Direction we are committing to</h2>
+    <span class="tag">Public / Branded / Shareable → *.aerovista.us</span>
+    <span class="tag">Private / Controlled / Operational → *.aerocoreos.com</span>
+    <span class="tag">Internal modules → avcc.aerocoreos.com/&lt;module&gt;/</span>
+    <div style="margin-top:14px" class="row">
+      <div class="step">
+        <h3>Training split</h3>
+        <p><strong>training.aerovista.us</strong> becomes the front door for learning. <strong>bytecast.aerovista.us</strong> becomes the immersive learner experience. <strong>avcc.aerocoreos.com/training/</strong> becomes the private admin and reporting surface.</p>
+      </div>
+      <div class="step">
+        <h3>Safe rollout rule</h3>
+        <p>We do not kill a legacy path until the new route is validated, documented, and has a rollback plan.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="scriptCard" style="display:none">
+    <h2>Spoken script</h2>
+    <div class="script" id="scriptText">Team, here’s the clean read.
+
+We’ve moved out of the old model where internal tools depended on direct ports and informal access. The private AeroCoreOS surface is real now. Shell, AVCC, Traefik, Business Suite, NXCal, and n8n all have a clearer operating direction.
+
+That means the next phase is not just building more. The next phase is normalization.
+
+The rule is simple. AeroVista is the public experience plane. AeroCoreOS is the private operating plane.
+
+Anything branded, public, learner-facing, client-facing, or shareable should land on aerovista.us. Anything operational, administrative, sensitive, or internal should live on aerocoreos.com, with AVCC acting as the main module hub when possible.
+
+For training, that means we want training.aerovista.us as the main learning portal, bytecast.aerovista.us as the immersive learner experience, and avcc.aerocoreos.com slash training as the private admin, reporting, and authoring surface.
+
+What still needs work is the overlap. Some older direct-port habits and legacy access paths still exist. Those are now technical debt, not the model. We’ll validate the new routes, document the canonical paths, then retire the old ones in a controlled order.
+
+And before we call this fully normalized, we need restore proof. Better routing is good. Safe recovery is what makes it dependable.
+
+So the direction is set. Public on AeroVista. Private on AeroCoreOS. Validate first. Retire second. Restore proof before victory lap.</div>
+  </div>
+</div>
+
+<script>
+function toggleScript(){
+  const card = document.getElementById('scriptCard');
+  card.style.display = card.style.display === 'none' ? 'block' : 'none';
+}
+function speakScript(){
+  const text = document.getElementById('scriptText').innerText;
+  if(!('speechSynthesis' in window)){ alert('Speech synthesis not available in this browser.'); return; }
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.rate = 1.0;
+  utter.pitch = 1.0;
+  utter.volume = 1;
+  const voices = window.speechSynthesis.getVoices();
+  const preferred = voices.find(v => /en-US/i.test(v.lang)) || voices[0];
+  if (preferred) utter.voice = preferred;
+  window.speechSynthesis.speak(utter);
+}
+window.speechSynthesis && window.speechSynthesis.getVoices();
+</script>
+</body>
+</html>

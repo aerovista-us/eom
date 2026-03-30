@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AeroVista — Founder’s Map v7</title>
+  <style>
+    :root{
+      --bg:#050608; --panel:#0b0d10; --panel2:#11151b; --text:#f3f5fb; --muted:#9ea6b5;
+      --good:#4d8b68; --warn:#b8891f; --bad:#9e5344; --teal:#1f6f72; --rose:#8a3148; --gold:#9c6d17;
+      --line:rgba(255,255,255,.08); --shadow:0 18px 44px rgba(0,0,0,.44); --radius:22px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+      background:radial-gradient(1200px 860px at 12% -5%, rgba(138,49,72,.24), transparent 58%), radial-gradient(980px 820px at 100% 0%, rgba(31,111,114,.18), transparent 56%), linear-gradient(180deg,#030405 0%, #07090b 38%, #090b0e 100%); color:var(--text); letter-spacing:.01em}
+    header{padding:28px 20px 10px;max-width:1400px;margin:0 auto;display:flex;gap:18px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+    h1{margin:0;font-size:28px;line-height:1.1}
+    .subtitle{color:var(--muted);font-size:13px;line-height:1.5;max-width:900px;margin-top:7px}
+    .meta{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+    .chip{background:rgba(255,255,255,.03);border:1px solid var(--line);padding:8px 12px;border-radius:999px;color:var(--muted);font-size:12px;display:inline-flex;gap:8px;align-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.03)}
+    .dot{width:8px;height:8px;border-radius:99px;background:var(--good);display:inline-block}
+    main{max-width:1400px;margin:0 auto;padding:10px 20px 40px;display:grid;grid-template-columns:1.35fr .65fr;gap:16px}
+    @media (max-width: 1120px){ main{grid-template-columns:1fr} .meta{justify-content:flex-start} }
+    .card{background:linear-gradient(180deg, rgba(17,21,27,.94), rgba(9,11,14,.96));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;position:relative}
+    .card:before{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg, rgba(255,255,255,.03), rgba(255,255,255,.11), rgba(255,255,255,.03))}
+    .card h2{margin:0;padding:16px 16px 8px;font-size:14px;letter-spacing:.3px;color:rgba(231,238,252,.92);display:flex;align-items:center;gap:10px}
+    .body{padding:0 16px 16px;color:var(--muted);font-size:13px;line-height:1.45}
+    .grid{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+    .grid1{display:grid;gap:10px;grid-template-columns:1fr}
+    @media (max-width: 760px){ .grid{grid-template-columns:1fr} }
+    .sectionTitle{margin:14px 0 8px;font-size:12px;letter-spacing:.25px;color:rgba(231,238,252,.92);text-transform:uppercase;opacity:.95}
+    .entry,.entryLink{display:flex;flex-direction:column;gap:7px;padding:13px 13px 12px;border-radius:16px;background:linear-gradient(180deg, rgba(18,23,30,.88), rgba(12,15,19,.94));border:1px solid rgba(255,255,255,.06);color:var(--text);text-decoration:none;transition:transform .08s ease,border-color .08s ease,background .08s ease, box-shadow .08s ease;min-height:118px;box-shadow:inset 0 1px 0 rgba(255,255,255,.03)}
+    .entryLink:hover{transform:translateY(-2px);border-color:rgba(120,182,186,.42);background:linear-gradient(180deg, rgba(23,31,38,.96), rgba(13,17,21,.98));box-shadow:0 14px 28px rgba(0,0,0,.24)}
+    .kicker{font-size:12px;color:rgba(125,211,252,.9);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    .pill{font-size:11px;color:rgba(231,238,252,.85);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);padding:2px 8px;border-radius:999px}
+    .name{font-weight:650;font-size:14px;line-height:1.25}.desc{color:var(--muted);font-size:12px;line-height:1.38}
+    .badge{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:999px;background:rgba(196,181,253,.12);border:1px solid rgba(196,181,253,.25);color:rgba(231,238,252,.9);font-size:11px}
+    .badge-good{background:rgba(52,211,153,.10);border-color:rgba(52,211,153,.26)}
+    .badge-warn{background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.25)}
+    .badge-bad{background:rgba(251,113,133,.10);border-color:rgba(251,113,133,.25)}
+    .icon{width:20px;height:20px;border-radius:8px;background:linear-gradient(135deg, rgba(31,111,114,.35), rgba(138,49,72,.26));border:1px solid rgba(255,255,255,.10);display:inline-flex;align-items:center;justify-content:center;color:rgba(231,238,252,.94);font-size:12px;flex:0 0 auto}
+    .cmd{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;font-size:12px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.06);padding:10px 12px;border-radius:14px;overflow:auto;color:rgba(231,238,252,.88);margin:10px 0 0;white-space:pre-wrap}
+    details{border-top:1px solid rgba(255,255,255,.06);padding-top:10px;margin-top:10px}
+    summary{cursor:pointer;color:rgba(231,238,252,.88);font-weight:600;outline:none}
+    .small{font-size:12px;color:var(--muted)} .mutedLine{border-top:1px solid rgba(255,255,255,.06);margin:12px 0}
+    .metricRow{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:6px}
+    .metric{padding:12px;border-radius:16px;background:linear-gradient(180deg, rgba(18,23,30,.88), rgba(12,15,19,.94));border:1px solid rgba(255,255,255,.06)}
+    .metric strong{display:block;font-size:20px;color:var(--text);margin-bottom:3px}
+    @media (max-width:780px){ .metricRow{grid-template-columns:1fr} }
+    footer{max-width:1400px;margin:0 auto;padding:0 20px 24px;color:rgba(168,179,207,.85);font-size:12px}
+  </style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Founder’s Map — AeroVista / NXCore</h1>
+    <div class="subtitle">
+      Updated after the private <strong>aerocoreos.com</strong> cutover, Business Suite extraction, reporting backbone pass, SOT portfolio rollups, and the first real NXCal routed runtime. This version puts the <span class="badge badge-good">actual operator model</span> first, keeps overlap visible as <span class="badge badge-warn">still running / retire later</span>, and treats old raw-port convenience as secondary to the private operating surface.
+    </div>
+  </div>
+  <div class="meta">
+    <span class="chip"><span class="dot"></span> Cloudflare Access protects private operator paths</span>
+    <span class="chip">Primary host: <strong>100.115.9.61</strong> / <strong>nxcore</strong></span>
+    <span class="chip">Map revision: <strong id="genDate"></strong></span>
+  </div>
+</header>
+<main>
+  <section class="card">
+    <h2><span class="icon">⚡</span> Founder Runtime Map v7</h2>
+    <div class="body">
+      <div class="sectionTitle">Active private operator surface</div>
+      <div class="grid">
+        <a class="entryLink" href="https://shell.aerocoreos.com" target="_blank" rel="noopener"><div class="kicker">PRIVATE SHELL <span class="pill">aerocoreos.com</span> <span class="badge badge-good">active route</span></div><div class="name">AeroCoreOS Shell</div><div class="desc">Primary operator entry point. Direct <code>3003</code> is retired as the preferred path.</div></a>
+        <a class="entryLink" href="https://avcc.aerocoreos.com" target="_blank" rel="noopener"><div class="kicker">PRIVATE OPS <span class="pill">aerocoreos.com</span> <span class="badge badge-good">active route</span></div><div class="name">AeroVista Command Center</div><div class="desc">Primary operational surface. Direct <code>3001</code> is retired as the preferred path.</div></a>
+        <a class="entryLink" href="https://traefik.aerocoreos.com" target="_blank" rel="noopener"><div class="kicker">PRIVATE CONTROL <span class="pill">aerocoreos.com</span> <span class="badge badge-good">active route</span></div><div class="name">Traefik Dashboard</div><div class="desc">Private dashboard path replacing raw <code>8083</code> exposure.</div></a>
+        <a class="entryLink" href="https://avcc.aerocoreos.com/business-suite/" target="_blank" rel="noopener"><div class="kicker">PRIVATE SUITE <span class="pill">/business-suite/</span> <span class="badge badge-good">inside the wall</span></div><div class="name">Business Suite</div><div class="desc">Execution home for contacts, team, invoices, tasks, and projects. Direct <code>3010</code> retired.</div></a>
+        <a class="entryLink" href="https://avcc.aerocoreos.com/NXCal/" target="_blank" rel="noopener"><div class="kicker">PRIVATE PLANNER <span class="pill">/NXCal/</span> <span class="badge badge-good">active route</span></div><div class="name">NXCal</div><div class="desc">Standalone private route serving built frontend + API under one operator path.</div></a>
+        <a class="entryLink" href="https://avcc.aerocoreos.com" target="_blank" rel="noopener"><div class="kicker">EMBEDDED PLANNER <span class="pill">AVCC lane</span> <span class="badge badge-good">active now</span></div><div class="name">NXCal Planner</div><div class="desc">Embedded AVCC planner lane with today and next-7-day agenda framing.</div></a>
+      </div>
+
+      <div class="sectionTitle">Reporting, governance, and portfolio intelligence</div>
+      <div class="grid">
+        <a class="entryLink" href="https://avcc.aerocoreos.com" target="_blank" rel="noopener"><div class="kicker">REPORTING <span class="pill">AVCC Reports</span> <span class="badge badge-good">live enough to use</span></div><div class="name">EOD / EOW Dashboard + Ops Board</div><div class="desc">Reporting lane now exists inside AVCC. Work orders are the system of action; reports are the system of reporting.</div></a>
+        <div class="entry"><div class="kicker">PORTFOLIO <span class="pill">SOT rollup</span> <span class="badge badge-good">real now</span></div><div class="name">Portfolio Intelligence Foundation</div><div class="desc">Nested portfolio metadata, rollups, and division views now exist. Enough for real review, not yet full metadata completion.</div></div>
+      </div>
+      <div class="metricRow">
+        <div class="metric"><strong>804</strong><span>projects in latest rollup</span></div>
+        <div class="metric"><strong>7</strong><span>divisions represented</span></div>
+        <div class="metric"><strong>784</strong><span>still unassigned in current lane data</span></div>
+      </div>
+
+      <div class="sectionTitle">Business Suite execution progress</div>
+      <div class="grid">
+        <div class="entry"><div class="kicker">READ / WRITE <span class="pill">AVCC-backed</span> <span class="badge badge-good">working now</span></div><div class="name">Create-anywhere flows</div><div class="desc">Task, contact, prospect, project, team, and invoice creation now persist into AVCC, with local fallback when writes fail.</div></div>
+        <div class="entry"><div class="kicker">RELATIONSHIPS <span class="pill">live linking</span> <span class="badge badge-good">working now</span></div><div class="name">Universal linking</div><div class="desc">Link existing, create-and-link, relationship reads/writes, and linked-card rendering now exist inside the suite.</div></div>
+      </div>
+
+      <div class="sectionTitle">Still running as overlap or next-pass normalization</div>
+      <div class="grid">
+        <a class="entryLink" href="http://100.115.9.61:5678/" target="_blank" rel="noopener"><div class="kicker">AUTOMATION <span class="pill">5678</span> <span class="badge badge-warn">normalize next</span></div><div class="name">n8n</div><div class="desc">Direct port still exists. Final normalization to private hostname remains open.</div></a>
+        <a class="entryLink" href="http://100.115.9.61:5209/" target="_blank" rel="noopener"><div class="kicker">LEGACY UI <span class="pill">5209</span> <span class="badge badge-warn">overlap</span></div><div class="name">NXCal UI (legacy direct port)</div><div class="desc">Still running beside the routed NXCal path. Should be retired after acceptance pass.</div></a>
+        <a class="entryLink" href="http://100.115.9.61:5208/" target="_blank" rel="noopener"><div class="kicker">LEGACY API <span class="pill">5208</span> <span class="badge badge-warn">overlap</span></div><div class="name">NXCal API (legacy direct port)</div><div class="desc">Still running beside the routed NXCal path. No longer the preferred access model.</div></a>
+        <a class="entryLink" href="http://100.115.9.61:8091/" target="_blank" rel="noopener"><div class="kicker">REGISTRY <span class="pill">8091</span> <span class="badge badge-warn">Wave 2</span></div><div class="name">AeroCore Registry</div><div class="desc">Still useful, but not yet brought fully onto the private hostname model.</div></a>
+        <a class="entryLink" href="http://100.115.9.61:8090/" target="_blank" rel="noopener"><div class="kicker">OPS UI <span class="pill">8090</span> <span class="badge badge-warn">Wave 2</span></div><div class="name">Work Orders Dashboard</div><div class="desc">Operational UI still present on a direct port while the reporting backbone becomes more coherent.</div></a>
+        <a class="entryLink" href="http://100.115.9.61:8443/" target="_blank" rel="noopener"><div class="kicker">DEV <span class="pill">8443</span> <span class="badge badge-warn">harden before routing</span></div><div class="name">Browser Workspaces / code-server</div><div class="desc">Sensitive admin-heavy surface. Should not be promoted until auth/config hardening is complete.</div></a>
+        <a class="entryLink" href="http://100.115.9.61:8522/" target="_blank" rel="noopener"><div class="kicker">MMv2 <span class="pill">8522 / 8001</span> <span class="badge badge-warn">harden before routing</span></div><div class="name">MemoryMapping v2</div><div class="desc">Dashboard and API still live as direct tools. Useful, but not yet normalized into the private hostname model.</div></a>
+      </div>
+
+      <div class="sectionTitle">Public brand and product surface</div>
+      <div class="grid">
+        <a class="entryLink" href="https://aerovista.us" target="_blank" rel="noopener"><div class="kicker">PUBLIC <span class="pill">primary domain</span> <span class="badge badge-good">Cloudflare</span></div><div class="name">AeroVista Main Surface</div><div class="desc">Public brand and product entry point. This is the outward-facing lane.</div></a>
+        <a class="entryLink" href="https://api.aerovista.us" target="_blank" rel="noopener"><div class="kicker">PUBLIC API <span class="pill">api.aerovista.us</span> <span class="badge badge-good">Cloudflare</span></div><div class="name">AeroVista Public API</div><div class="desc">Public edge path for approved internet-facing API traffic.</div></a>
+        <a class="entryLink" href="https://stats.aerocoreos.com" target="_blank" rel="noopener"><div class="kicker">PUBLIC STATS <span class="pill">stats.aerocoreos.com</span> <span class="badge badge-good">live tunnel</span></div><div class="name">Analytics Surface</div><div class="desc">Existing live Cloudflare-backed route already established before the broader private cutover.</div></a>
+        <a class="entryLink" href="https://aerovista-rydesync.web.app/" target="_blank" rel="noopener"><div class="kicker">PUBLIC APP <span class="pill">web.app</span></div><div class="name">RydeSync Public Surface</div><div class="desc">Public-facing RydeSync property remains outside the private operating wall.</div></a>
+        <a class="entryLink" href="https://aerovista-us.web.app/" target="_blank" rel="noopener"><div class="kicker">PUBLIC SITE <span class="pill">web.app</span></div><div class="name">AeroVista Branding Site</div><div class="desc">Public branding property aligned with the outward-facing lane.</div></a>
+      </div>
+
+      <details>
+        <summary>Founder-intent / creative and utility surfaces still worth keeping in view</summary>
+        <div class="small"><div class="mutedLine"></div>
+          <div class="grid">
+            <a class="entryLink" href="http://100.115.9.61:5303/" target="_blank" rel="noopener"><div class="kicker">MEDIA <span class="pill">5303</span></div><div class="name">EchoVerse UI v3</div><div class="desc">Creative/media stack still matters in the founder view, even though this map now prioritizes the operator model first.</div></a>
+            <a class="entryLink" href="http://100.115.9.61:5302/" target="_blank" rel="noopener"><div class="kicker">MEDIA <span class="pill">5302</span></div><div class="name">EchoVerse Catalog v3</div><div class="desc">Catalog service still active on host-port path.</div></a>
+            <a class="entryLink" href="http://100.115.9.61:5304/" target="_blank" rel="noopener"><div class="kicker">MEDIA <span class="pill">5304</span></div><div class="name">EchoVerse Library API v3</div><div class="desc">Persistence/library-state service for media lane continuity.</div></a>
+            <a class="entryLink" href="http://100.115.9.61:8084/" target="_blank" rel="noopener"><div class="kicker">WEB <span class="pill">8084</span></div><div class="name">Ascension Awaits</div><div class="desc">Still part of the active founder universe, though not central to the private operating wall.</div></a>
+            <a class="entryLink" href="http://100.115.9.61:3180/" target="_blank" rel="noopener"><div class="kicker">BRAND <span class="pill">3180</span></div><div class="name">Lumina Branding Kit Organizer</div><div class="desc">Useful internal branding surface.</div></a>
+            <a class="entryLink" href="http://100.115.9.61:8099/" target="_blank" rel="noopener"><div class="kicker">HORIZON <span class="pill">8099</span></div><div class="name">Horizon Tour Builder</div><div class="desc">Remains visible as an internal product/creative lane tool.</div></a>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary>Legacy founder-intent items still preserved on the map</summary>
+        <div class="small"><div class="mutedLine"></div>
+          <div class="grid">
+            <div class="entry"><div class="kicker">INFRA <span class="pill">9444</span> <span class="badge badge-bad">expected / offline</span></div><div class="name">Portainer</div><div class="desc">Preserved for founder intent, not current runtime truth.</div></div>
+            <div class="entry"><div class="kicker">REMOTE <span class="pill">6080</span> <span class="badge badge-bad">expected / offline</span></div><div class="name">noVNC</div><div class="desc">Retained as an intended remote workspace lane.</div></div>
+            <div class="entry"><div class="kicker">DATA <span class="pill">8888</span> <span class="badge badge-bad">expected / offline</span></div><div class="name">Jupyter</div><div class="desc">Still worth preserving as founder-intent even though not in current runtime truth.</div></div>
+            <div class="entry"><div class="kicker">DATA <span class="pill">8787</span> <span class="badge badge-bad">expected / offline</span></div><div class="name">RStudio</div><div class="desc">Still worth preserving as founder-intent even though not in current runtime truth.</div></div>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <aside class="card">
+    <h2><span class="icon">🗺️</span> Boundary, Access, and Next Passes</h2>
+    <div class="body">
+      <div class="sectionTitle">Current operating boundary</div>
+      <div class="grid1">
+        <div class="entry"><div class="kicker">PUBLIC <span class="pill">aerovista.us</span> <span class="badge badge-good">locked</span></div><div class="name">Brand and product surface</div><div class="desc">Use for customers, audience, public products, and approved internet-facing APIs.</div></div>
+        <div class="entry"><div class="kicker">PRIVATE <span class="pill">aerocoreos.com</span> <span class="badge badge-good">locked</span></div><div class="name">Operating surface</div><div class="desc">Use for shell, AVCC, Business Suite, NXCal, dashboards, admin tools, and internal company-running surfaces.</div></div>
+      </div>
+
+      <div class="sectionTitle">Retirements already completed</div>
+      <div class="grid1">
+        <div class="entry"><div class="kicker">SIDE DOORS CLOSED <span class="pill">shared systems</span></div><div class="name">Primary cutover wins</div><div class="desc">Preferred direct binds retired: shell <code>3003</code>, AVCC <code>3001</code>, Traefik dashboard <code>8083</code>, and Business Suite <code>3010</code>.</div></div>
+      </div>
+
+      <div class="sectionTitle">Remaining high-value gaps</div>
+      <div class="grid1">
+        <div class="entry"><div class="kicker">NORMALIZATION <span class="pill">shell + routes</span> <span class="badge badge-warn">open</span></div><div class="name">Shell launcher cleanup</div><div class="desc">Some shell launch targets still rely on raw ports or legacy assumptions.</div></div>
+        <div class="entry"><div class="kicker">PLANNING <span class="pill">NXCal</span> <span class="badge badge-warn">open</span></div><div class="name">Acceptance + retirement pass</div><div class="desc">Run the real authenticated operator pass on NXCal, then retire legacy <code>5208</code> / <code>5209</code>.</div></div>
+        <div class="entry"><div class="kicker">BACKUPS <span class="pill">recovery</span> <span class="badge badge-bad">largest gap</span></div><div class="name">Restore-tested proof</div><div class="desc">The biggest remaining platform safety gap is broader restore-tested backup maturity.</div></div>
+        <div class="entry"><div class="kicker">DEPTH <span class="pill">suite ↔ planner</span> <span class="badge badge-warn">open</span></div><div class="name">Business Suite / NXCal awareness</div><div class="desc">Context handoff exists, but record-level scheduling depth is still shallow.</div></div>
+      </div>
+
+      <div class="sectionTitle">Core access shortcuts</div>
+      <div class="grid1">
+        <a class="entryLink" href="file://\\nxcore\ACOS"><div class="kicker">SMB Share <span class="pill">Y:</span></div><div class="name">\\nxcore\ACOS</div><div class="desc">AeroCoreOS share, app roots, and docs.</div></a>
+        <a class="entryLink" href="file://\\nxcore\NXDrive"><div class="kicker">SMB Share <span class="pill">X:</span></div><div class="name">\\nxcore\NXDrive</div><div class="desc">Broader knowledge and working sets.</div></a>
+        <a class="entryLink" href="file://\\nxcore\AeroDrive"><div class="kicker">SMB Share <span class="pill">Z:</span></div><div class="name">\\nxcore\AeroDrive</div><div class="desc">Storage and collaboration share.</div></a>
+      </div>
+
+      <div class="cmd"># SSH
+ssh glyph@100.115.9.61
+
+# Quick runtime truth
+docker ps --format 'table {{.Names}}\t{{.Status}}\t{{.Ports}}'
+
+# Private route checks
+curl -skI --resolve avcc.aerocoreos.com:443:127.0.0.1 https://avcc.aerocoreos.com/NXCal/
+curl -sk --resolve avcc.aerocoreos.com:443:127.0.0.1 https://avcc.aerocoreos.com/NXCal/api/health
+curl -skI --resolve shell.aerocoreos.com:443:127.0.0.1 https://shell.aerocoreos.com/
+
+# Next stabilization focus
+# 1) retire 5208 / 5209
+# 2) normalize n8n
+# 3) clean shell launch targets
+# 4) prove restore-tested backups</div>
+
+      <details open>
+        <summary>Founder notes</summary>
+        <div class="small"><div class="mutedLine"></div>
+          <ul style="margin:0; padding-left:18px; line-height:1.58;">
+            <li>This map now treats the private <strong>aerocoreos.com</strong> surface as the real operator model, not as a future idea.</li>
+            <li>The public <strong>aerovista.us</strong> lane stays public. Internal company-running tools stay behind the private wall.</li>
+            <li>Use this map as a founder control-room snapshot, not as canonical exposure evidence. Verification docs still own exact truth.</li>
+            <li>The next scale move is normalization and recovery proof, not more architecture drift.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </aside>
+</main>
+<footer>Suggested save target: <span class="badge">Y:\aerovista\dash\founders-map_v7.html</span> · Visual summary aligned with the post-cutover operating model.</footer>
+<script>
+const d = new Date();
+const opts = { year:'numeric', month:'short', day:'2-digit', hour:'2-digit', minute:'2-digit' };
+document.getElementById('genDate').textContent = d.toLocaleString(undefined, opts);
+</script>
+</body>
+</html>

@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ByteCast | Internal Teams Weekly Update</title>
+  <meta name="description" content="Internal ByteCast weekly update for AeroVista teams with animated SVG visuals, private surface updates, reporting, Business Suite, NXCal, and normalization focus." />
+  <style>
+    :root{
+      --bg:#05070a;
+      --panel:#0c1015;
+      --panel2:#111722;
+      --panel3:#0a0e14;
+      --text:#eef4ff;
+      --muted:#98a5bb;
+      --line:rgba(255,255,255,.08);
+      --teal:#46d9cf;
+      --blue:#6ab7ff;
+      --violet:#ab86ff;
+      --rose:#ff7aa8;
+      --gold:#ffbf69;
+      --green:#72e3a7;
+      --shadow:0 18px 48px rgba(0,0,0,.38);
+      --radius:24px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;color:var(--text);
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+      background:
+        radial-gradient(900px 560px at 10% -8%, rgba(70,217,207,.12), transparent 58%),
+        radial-gradient(900px 540px at 100% 0%, rgba(171,134,255,.11), transparent 52%),
+        radial-gradient(700px 440px at 80% 70%, rgba(255,122,168,.08), transparent 52%),
+        linear-gradient(180deg,#040507 0%,#080b10 40%,#05070a 100%);
+      min-height:100vh;
+    }
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:1360px;margin:0 auto;padding:0 18px 40px}
+    .topbar{
+      position:sticky;top:0;z-index:30;
+      backdrop-filter:blur(16px);
+      background:rgba(5,7,10,.74);
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .topbar-inner{
+      max-width:1360px;margin:0 auto;padding:12px 18px;
+      display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand-badge{
+      width:44px;height:44px;border-radius:15px;display:grid;place-items:center;
+      background:linear-gradient(135deg, rgba(70,217,207,.18), rgba(171,134,255,.18));
+      border:1px solid rgba(255,255,255,.08);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.05)
+    }
+    .brand-badge svg{width:24px;height:24px}
+    .brand-title{font-weight:780;letter-spacing:.02em}
+    .brand-sub{font-size:12px;color:var(--muted);margin-top:2px}
+    .topnav{display:flex;gap:8px;flex-wrap:wrap}
+    .topnav a{
+      padding:9px 12px;border-radius:999px;font-size:13px;
+      background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);color:var(--muted)
+    }
+    .hero{
+      display:grid;grid-template-columns:1.06fr .94fr;gap:18px;padding:22px 0 14px
+    }
+    .panel{
+      background:linear-gradient(180deg, rgba(17,23,34,.9), rgba(10,14,20,.95));
+      border:1px solid var(--line);border-radius:var(--radius);
+      box-shadow:var(--shadow);position:relative;overflow:hidden
+    }
+    .panel::before{
+      content:"";position:absolute;inset:0 0 auto;height:1px;
+      background:linear-gradient(90deg, transparent, rgba(255,255,255,.16), transparent)
+    }
+    .hero-copy{padding:28px}
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;
+      background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);color:var(--muted);font-size:12px
+    }
+    .live-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 18px rgba(114,227,167,.8)}
+    h1{
+      margin:16px 0 10px;font-size:clamp(34px,5vw,62px);line-height:.97;letter-spacing:-.035em;max-width:12ch
+    }
+    .lead{color:var(--muted);max-width:70ch;line-height:1.58;font-size:15px}
+    .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+    .btn{
+      padding:12px 16px;border-radius:14px;font-weight:680;font-size:14px;
+      border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.04);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.05)
+    }
+    .btn.primary{
+      background:linear-gradient(135deg, rgba(70,217,207,.18), rgba(106,183,255,.18));
+      color:#f8fcff
+    }
+    .hero-stats{
+      display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:18px
+    }
+    .stat{
+      padding:14px;border-radius:18px;background:rgba(255,255,255,.03);
+      border:1px solid rgba(255,255,255,.06)
+    }
+    .stat strong{display:block;font-size:24px;margin-bottom:4px}
+    .stat span{color:var(--muted);font-size:12px;display:block}
+    .hero-visual{padding:18px;display:grid;place-items:center;min-height:500px}
+    .orb-wrap{width:min(100%,580px);aspect-ratio:1/1}
+    .section{padding-top:18px}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:10px 0 14px}
+    .section-head h2{margin:0;font-size:20px;letter-spacing:-.02em}
+    .section-head p{margin:0;color:var(--muted);font-size:13px;max-width:78ch}
+    .quick-grid,.team-grid,.route-grid,.launch-grid,.focus-grid{display:grid;gap:14px}
+    .quick-grid{grid-template-columns:repeat(4,1fr)}
+    .team-grid{grid-template-columns:repeat(4,1fr)}
+    .route-grid{grid-template-columns:repeat(5,1fr)}
+    .focus-grid{grid-template-columns:repeat(3,1fr)}
+    .launch-grid{grid-template-columns:repeat(3,1fr)}
+    .card-pad{padding:16px}
+    .chip-row{display:flex;gap:8px;flex-wrap:wrap}
+    .chip{
+      font-size:11px;padding:5px 9px;border-radius:999px;
+      border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);color:var(--muted)
+    }
+    .chip.good{background:rgba(114,227,167,.11);color:#d9f9e7;border-color:rgba(114,227,167,.24)}
+    .chip.warn{background:rgba(255,191,105,.11);color:#ffe8c5;border-color:rgba(255,191,105,.24)}
+    .chip.rose{background:rgba(255,122,168,.11);color:#ffd5e4;border-color:rgba(255,122,168,.24)}
+    .chip.blue{background:rgba(106,183,255,.11);color:#dbeeff;border-color:rgba(106,183,255,.24)}
+    .summary-card h3,.team-card h3,.route-card h3,.launch-card h3,.focus-card h3{margin:0 0 8px;font-size:17px}
+    .summary-card p,.team-card p,.route-card p,.launch-card p,.focus-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
+    .summary-metric{margin-top:12px;font-size:12px;color:#dfe9ff}
+    .summary-metric strong{font-size:22px;display:block;margin-bottom:4px}
+    .team-card{display:flex;flex-direction:column;gap:12px;min-height:280px}
+    .team-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .team-icon{
+      width:46px;height:46px;border-radius:16px;display:grid;place-items:center;
+      background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)
+    }
+    .team-icon svg{width:24px;height:24px}
+    .team-tag{
+      font-size:11px;color:var(--muted);border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:5px 9px;
+      background:rgba(255,255,255,.03)
+    }
+    .mini-svg{margin-top:auto;height:96px;border-radius:18px;overflow:hidden;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06)}
+    .mini-svg svg{width:100%;height:100%;display:block}
+    .tracks{display:grid;grid-template-columns:1.12fr .88fr;gap:14px}
+    .track-list,.ops-stack{padding:18px}
+    .track-row{
+      display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;
+      padding:13px 0;border-bottom:1px solid rgba(255,255,255,.06)
+    }
+    .track-row:last-child{border-bottom:none}
+    .track-num{
+      width:34px;height:34px;border-radius:12px;display:grid;place-items:center;font-weight:700;
+      background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)
+    }
+    .track-row h3{margin:0 0 4px;font-size:15px}
+    .track-row p{margin:0;color:var(--muted);font-size:12px}
+    .track-pill{
+      font-size:11px;color:#f7fbff;border-radius:999px;padding:6px 10px;
+      background:linear-gradient(135deg, rgba(171,134,255,.18), rgba(255,122,168,.18));
+      border:1px solid rgba(255,255,255,.08)
+    }
+    .ops-list{display:grid;gap:12px}
+    .ops-item{
+      padding:14px;border-radius:18px;background:rgba(255,255,255,.03);
+      border:1px solid rgba(255,255,255,.06)
+    }
+    .ops-item h3{margin:0 0 8px;font-size:15px}
+    .ops-item ul{margin:0;padding-left:18px;color:var(--muted);font-size:13px;line-height:1.55}
+    .route-card{padding:16px;min-height:210px;display:flex;flex-direction:column;gap:10px}
+    .route-url{
+      margin-top:4px;padding:10px 12px;border-radius:14px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+      font-size:12px;background:rgba(0,0,0,.26);border:1px solid rgba(255,255,255,.07);color:#e4eeff;word-break:break-word
+    }
+    .focus-card,.launch-card{padding:18px}
+    .cmd{
+      margin-top:12px;padding:12px;border-radius:16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+      background:rgba(0,0,0,.26);border:1px solid rgba(255,255,255,.07);color:#e4eeff;font-size:12px;white-space:pre-wrap
+    }
+    .footer{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+      padding:24px 0 8px;color:var(--muted);font-size:12px
+    }
+    .pill-note{padding:8px 10px;border:1px solid rgba(255,255,255,.08);border-radius:999px;background:rgba(255,255,255,.03)}
+    @keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+    @keyframes pulseGlow{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+    @keyframes orbitA{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+    @keyframes drift{0%,100%{transform:translateX(0)}50%{transform:translateX(10px)}}
+    .float{animation:floatY 5s ease-in-out infinite;transform-origin:center}
+    .pulse{animation:pulseGlow 2.6s ease-in-out infinite;transform-origin:center}
+    .orbit-a{animation:orbitA 18s linear infinite;transform-origin:50% 50%}
+    .orbit-b{animation:orbitA 28s linear reverse infinite;transform-origin:50% 50%}
+    .drift{animation:drift 6s ease-in-out infinite}
+    @media (max-width:1180px){
+      .hero,.tracks{grid-template-columns:1fr}
+      .quick-grid,.team-grid{grid-template-columns:repeat(2,1fr)}
+      .route-grid{grid-template-columns:repeat(2,1fr)}
+      .focus-grid,.launch-grid{grid-template-columns:1fr}
+      .hero-stats{grid-template-columns:repeat(3,1fr)}
+      .hero-visual{min-height:420px}
+    }
+    @media (max-width:760px){
+      .quick-grid,.team-grid,.route-grid{grid-template-columns:1fr}
+      .hero-copy{padding:22px}
+      .hero-stats{grid-template-columns:repeat(2,1fr)}
+      .section-head{flex-direction:column;align-items:start}
+      .topbar-inner{align-items:start}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M6 18L12 5l6 13M8.2 13.4h7.6" stroke="url(#g1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="g1" x1="4" y1="4" x2="20" y2="20" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#46d9cf"/><stop offset="1" stop-color="#ab86ff"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">ByteCast | Internal Teams Weekly Update</div>
+          <div class="brand-sub">AeroVista internal broadcast hub for alignment, operator awareness, and next-pass action</div>
+        </div>
+      </div>
+      <nav class="topnav">
+        <a href="#signal">Signal</a>
+        <a href="#teams">Teams</a>
+        <a href="#routes">Routes</a>
+        <a href="#tracks">Tracks</a>
+        <a href="#focus">Next Passes</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="hero">
+      <div class="panel hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> Internal lane only · post-cutover weekly update</div>
+        <h1>The wall is up. Now normalize the stack.</h1>
+        <p class="lead">
+          This week shifted the operator model from raw-port convenience toward a real private surface. The shell, AVCC, Traefik dashboard,
+          Business Suite, and NXCal now have an intentional private lane behind Access. Reporting and portfolio rollups are real enough to use.
+          What remains is overlap retirement, launcher normalization, deeper Business Suite ↔ NXCal awareness, and restore-tested backup proof.
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#tracks">Open weekly tracks</a>
+          <a class="btn" href="#routes">View live private routes</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong>5</strong><span>Private operator routes</span></div>
+          <div class="stat"><strong>4</strong><span>Major direct binds retired</span></div>
+          <div class="stat"><strong>804</strong><span>Projects in SOT rollup</span></div>
+          <div class="stat"><strong>7</strong><span>Divisions in rollup</span></div>
+          <div class="stat"><strong>3</strong><span>High-value cleanup fronts</span></div>
+        </div>
+      </div>
+      <div class="panel hero-visual">
+        <div class="orb-wrap" aria-label="Animated operator model visual">
+          <svg viewBox="0 0 640 640" role="img">
+            <defs>
+              <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#46d9cf" stop-opacity=".95"/>
+                <stop offset="55%" stop-color="#6ab7ff" stop-opacity=".35"/>
+                <stop offset="100%" stop-color="#ab86ff" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="ringStroke" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#46d9cf" stop-opacity=".8"/>
+                <stop offset="100%" stop-color="#ab86ff" stop-opacity=".8"/>
+              </linearGradient>
+              <linearGradient id="nodeStroke" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#6ab7ff"/>
+                <stop offset="100%" stop-color="#ff7aa8"/>
+              </linearGradient>
+              <filter id="blurSoft"><feGaussianBlur stdDeviation="18" /></filter>
+            </defs>
+
+            <circle cx="320" cy="320" r="220" fill="none" stroke="url(#ringStroke)" stroke-opacity=".2" stroke-width="1.5" class="orbit-a"/>
+            <circle cx="320" cy="320" r="154" fill="none" stroke="url(#ringStroke)" stroke-opacity=".28" stroke-width="1.5" stroke-dasharray="8 12" class="orbit-b"/>
+            <circle cx="320" cy="320" r="98" fill="none" stroke="url(#ringStroke)" stroke-opacity=".42" stroke-width="1.8"/>
+
+            <g filter="url(#blurSoft)" opacity=".72">
+              <circle cx="320" cy="320" r="112" fill="url(#coreGlow)" class="pulse"/>
+            </g>
+
+            <g class="float">
+              <circle cx="320" cy="320" r="78" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.15)"/>
+              <circle cx="320" cy="320" r="48" fill="rgba(70,217,207,.22)" stroke="rgba(255,255,255,.12)"/>
+              <text x="320" y="316" text-anchor="middle" fill="#eef3ff" font-size="16" font-weight="700">PRIVATE</text>
+              <text x="320" y="339" text-anchor="middle" fill="#9ba8bf" font-size="11" letter-spacing="2">AEROCOREOS</text>
+            </g>
+
+            <g stroke="rgba(255,255,255,.11)" stroke-width="1.2">
+              <line x1="320" y1="320" x2="320" y2="94"/>
+              <line x1="320" y1="320" x2="520" y2="210"/>
+              <line x1="320" y1="320" x2="520" y2="430"/>
+              <line x1="320" y1="320" x2="320" y2="548"/>
+              <line x1="320" y1="320" x2="120" y2="430"/>
+            </g>
+
+            <g class="drift">
+              <g transform="translate(320 94)">
+                <circle r="30" fill="rgba(13,17,23,.92)" stroke="url(#nodeStroke)" stroke-width="2"/>
+                <text y="6" text-anchor="middle" fill="#eef3ff" font-size="10" font-weight="700">SHELL</text>
+              </g>
+              <g transform="translate(520 210)">
+                <circle r="30" fill="rgba(13,17,23,.92)" stroke="url(#nodeStroke)" stroke-width="2"/>
+                <text y="6" text-anchor="middle" fill="#eef3ff" font-size="10" font-weight="700">AVCC</text>
+              </g>
+              <g transform="translate(520 430)">
+                <circle r="30" fill="rgba(13,17,23,.92)" stroke="url(#nodeStroke)" stroke-width="2"/>
+                <text y="2" text-anchor="middle" fill="#eef3ff" font-size="9" font-weight="700">BIZ</text>
+                <text y="15" text-anchor="middle" fill="#eef3ff" font-size="9" font-weight="700">SUITE</text>
+              </g>
+              <g transform="translate(320 548)">
+                <circle r="30" fill="rgba(13,17,23,.92)" stroke="url(#nodeStroke)" stroke-width="2"/>
+                <text y="6" text-anchor="middle" fill="#eef3ff" font-size="10" font-weight="700">NXCAL</text>
+              </g>
+              <g transform="translate(120 430)">
+                <circle r="30" fill="rgba(13,17,23,.92)" stroke="url(#nodeStroke)" stroke-width="2"/>
+                <text y="2" text-anchor="middle" fill="#eef3ff" font-size="9" font-weight="700">REPORTS</text>
+                <text y="15" text-anchor="middle" fill="#eef3ff" font-size="9" font-weight="700">& SOT</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="signal">
+      <div class="section-head">
+        <div>
+          <h2>This week’s signal</h2>
+          <p>What materially changed across the operator surface, business systems, calendar, reporting, and portfolio intelligence.</p>
+        </div>
+      </div>
+      <div class="quick-grid">
+        <article class="panel summary-card card-pad">
+          <div class="chip-row"><span class="chip good">Live now</span><span class="chip blue">Private surface</span></div>
+          <h3>Operator wall is real</h3>
+          <p>Shell, AVCC, Traefik dashboard, Business Suite, and NXCal now sit behind the private aerocoreos.com surface instead of relying on direct public side doors.</p>
+          <div class="summary-metric"><strong>5</strong>Intentional private paths</div>
+        </article>
+        <article class="panel summary-card card-pad">
+          <div class="chip-row"><span class="chip good">Completed</span><span class="chip">Business systems</span></div>
+          <h3>Business Suite moved inside the wall</h3>
+          <p>Business Suite is now a private AVCC-routed operator surface with create, edit, link, and AVCC-backed persistence across core records.</p>
+          <div class="summary-metric"><strong>6</strong>Core record flows active</div>
+        </article>
+        <article class="panel summary-card card-pad">
+          <div class="chip-row"><span class="chip good">Completed</span><span class="chip">Calendar</span></div>
+          <h3>NXCal got a real routed runtime</h3>
+          <p>The standalone NXCal frontend/API now runs under one private route, with month, week, day, timeline, and project/task scheduling flows.</p>
+          <div class="summary-metric"><strong>/NXCal</strong>Single private route</div>
+        </article>
+        <article class="panel summary-card card-pad">
+          <div class="chip-row"><span class="chip warn">Next passes</span><span class="chip rose">Normalization</span></div>
+          <h3>The work shifted from formation to cleanup</h3>
+          <p>Legacy ports, launcher drift, deeper Business Suite ↔ NXCal awareness, and restore-tested backups are now the main remaining gap cluster.</p>
+          <div class="summary-metric"><strong>4+</strong>Normalization fronts</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="teams">
+      <div class="section-head">
+        <div>
+          <h2>Lane update cards</h2>
+          <p>These are written for internal teams, not public marketing. Each card can become a weekly note, mini episode, or operator checkpoint.</p>
+        </div>
+      </div>
+      <div class="team-grid">
+        <article class="panel team-card card-pad">
+          <div class="team-top">
+            <div class="team-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 4v10l-7 4-7-4V7l7-4z" stroke="#46d9cf" stroke-width="1.8"/><path d="M12 8v8M8 10l4 2 4-2" stroke="#6ab7ff" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <div class="team-tag">Core Ops</div>
+          </div>
+          <h3>Nexus / Operations</h3>
+          <p>The reset objective landed. Private routing is real, the major operator-side direct binds are retired, and the job now is normalization instead of architectural guessing.</p>
+          <div class="chip-row"><span class="chip good">Private routes live</span><span class="chip warn">Finish n8n</span></div>
+          <div class="mini-svg">
+            <svg viewBox="0 0 300 100">
+              <rect width="300" height="100" fill="rgba(255,255,255,.01)"/>
+              <g class="pulse">
+                <circle cx="40" cy="50" r="7" fill="#46d9cf"/>
+                <circle cx="104" cy="28" r="7" fill="#6ab7ff"/>
+                <circle cx="172" cy="60" r="7" fill="#ab86ff"/>
+                <circle cx="248" cy="38" r="7" fill="#72e3a7"/>
+              </g>
+              <path d="M40 50L104 28L172 60L248 38" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="2"/>
+            </svg>
+          </div>
+        </article>
+
+        <article class="panel team-card card-pad">
+          <div class="team-top">
+            <div class="team-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M5 17l7-10 7 10" stroke="#ab86ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 14h10" stroke="#6ab7ff" stroke-width="1.8"/></svg>
+            </div>
+            <div class="team-tag">Business Systems</div>
+          </div>
+          <h3>Business Suite</h3>
+          <p>The suite is now the execution home for contacts, team, invoices, tasks, and projects, routed privately through AVCC with create-anywhere, edit, and linking behavior in place.</p>
+          <div class="chip-row"><span class="chip good">3010 retired</span><span class="chip">AVCC = current SOR</span></div>
+          <div class="mini-svg">
+            <svg viewBox="0 0 300 100">
+              <defs><linearGradient id="bizGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#46d9cf"/><stop offset="1" stop-color="#ab86ff"/></linearGradient></defs>
+              <g class="float">
+                <rect x="32" y="24" width="68" height="52" rx="14" fill="rgba(255,255,255,.04)" stroke="url(#bizGrad)"/>
+                <rect x="116" y="24" width="68" height="52" rx="14" fill="rgba(255,255,255,.04)" stroke="url(#bizGrad)"/>
+                <rect x="200" y="24" width="68" height="52" rx="14" fill="rgba(255,255,255,.04)" stroke="url(#bizGrad)"/>
+              </g>
+            </svg>
+          </div>
+        </article>
+
+        <article class="panel team-card card-pad">
+          <div class="team-top">
+            <div class="team-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M5 16V8l7-4 7 4v8l-7 4-7-4z" stroke="#72e3a7" stroke-width="1.8"/><path d="M12 4v16" stroke="#46d9cf" stroke-width="1.8"/></svg>
+            </div>
+            <div class="team-tag">Planner</div>
+          </div>
+          <h3>NXCal</h3>
+          <p>NXCal is no longer just an unfinished side lane. It now has a private routed frontend/API path, richer views, business radar context, and reciprocal Business Suite handoff.</p>
+          <div class="chip-row"><span class="chip good">/NXCal live</span><span class="chip warn">5208 / 5209 overlap</span></div>
+          <div class="mini-svg">
+            <svg viewBox="0 0 300 100">
+              <path d="M24 72C74 20 132 18 184 52s72 20 92-2" fill="none" stroke="#72e3a7" stroke-width="3" stroke-linecap="round" class="drift"/>
+              <circle cx="24" cy="72" r="6" fill="#72e3a7"/>
+              <circle cx="184" cy="52" r="6" fill="#6ab7ff"/>
+              <circle cx="276" cy="50" r="6" fill="#ab86ff"/>
+            </svg>
+          </div>
+        </article>
+
+        <article class="panel team-card card-pad">
+          <div class="team-top">
+            <div class="team-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 12c3-6 13-6 16 0-3 6-13 6-16 0z" stroke="#6ab7ff" stroke-width="1.8"/><circle cx="12" cy="12" r="3" stroke="#46d9cf" stroke-width="1.8"/></svg>
+            </div>
+            <div class="team-tag">Reporting</div>
+          </div>
+          <h3>Reports / Ops Board</h3>
+          <p>AVCC now has a usable EOD/EOW dashboard and Ops Board, with the reporting system established as the reporting lane beside work orders and SOT governance.</p>
+          <div class="chip-row"><span class="chip good">Operator-facing</span><span class="chip">Snapshot-backed</span></div>
+          <div class="mini-svg">
+            <svg viewBox="0 0 300 100">
+              <g class="pulse">
+                <rect x="34" y="58" width="18" height="18" rx="4" fill="#46d9cf"/>
+                <rect x="72" y="42" width="18" height="34" rx="4" fill="#6ab7ff"/>
+                <rect x="110" y="26" width="18" height="50" rx="4" fill="#ab86ff"/>
+                <rect x="148" y="34" width="18" height="42" rx="4" fill="#ff7aa8"/>
+                <rect x="186" y="18" width="18" height="58" rx="4" fill="#ffbf69"/>
+              </g>
+            </svg>
+          </div>
+        </article>
+
+        <article class="panel team-card card-pad">
+          <div class="team-top">
+            <div class="team-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 18l8-12 8 12H4z" stroke="#ffbf69" stroke-width="1.8"/><path d="M12 9v4" stroke="#ff7aa8" stroke-width="1.8"/></svg>
+            </div>
+            <div class="team-tag">Portfolio</div>
+          </div>
+          <h3>SOT / Founder Portfolio View</h3>
+          <p>The portfolio rollup path is real now. It can support real founder review, even though most projects are still unassigned and metadata coverage needs another pass.</p>
+          <div class="chip-row"><span class="chip">804 projects</span><span class="chip">7 divisions</span></div>
+          <div class="mini-svg">
+            <svg viewBox="0 0 300 100">
+              <polygon points="28,74 92,24 156,74" fill="rgba(171,134,255,.08)" stroke="#ab86ff" class="float"/>
+              <polygon points="144,74 208,34 272,74" fill="rgba(106,183,255,.08)" stroke="#6ab7ff" class="float"/>
+            </svg>
+          </div>
+        </article>
+
+        <article class="panel team-card card-pad">
+          <div class="team-top">
+            <div class="team-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 5l6 4v6l-6 4-6-4V9l6-4z" stroke="#46d9cf" stroke-width="1.8"/><path d="M12 9l3 2v2l-3 2-3-2v-2l3-2z" stroke="#72e3a7" stroke-width="1.8"/></svg>
+            </div>
+            <div class="team-tag">Platform</div>
+          </div>
+          <h3>AeroCoreOS Shell</h3>
+          <p>The shell is now a real private operator surface. The next shell value comes from launcher normalization, route consistency, and stronger lane-specific layouts.</p>
+          <div class="chip-row"><span class="chip good">shell.aerocoreos.com</span><span class="chip warn">Launcher cleanup</span></div>
+          <div class="mini-svg">
+            <svg viewBox="0 0 300 100">
+              <g class="orbit-a">
+                <circle cx="150" cy="50" r="24" fill="none" stroke="#46d9cf" stroke-dasharray="5 6"/>
+              </g>
+              <circle cx="150" cy="50" r="8" fill="#72e3a7"/>
+              <path d="M150 26V10M174 50H190M150 74V90M126 50H110" stroke="#6ab7ff" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </article>
+
+        <article class="panel team-card card-pad">
+          <div class="team-top">
+            <div class="team-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M6 18h12M7 18V8l5-3 5 3v10" stroke="#6ab7ff" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <div class="team-tag">Leadership</div>
+          </div>
+          <h3>Founder / Leadership</h3>
+          <p>This is a milestone week. The company has a real private operating surface now. The founder problem shifts from “design the wall” to “make the wall the only normal way to operate.”</p>
+          <div class="chip-row"><span class="chip good">Milestone</span><span class="chip rose">Protect the gains</span></div>
+          <div class="mini-svg">
+            <svg viewBox="0 0 300 100">
+              <circle cx="70" cy="50" r="8" fill="#46d9cf" class="pulse"/>
+              <circle cx="150" cy="50" r="8" fill="#ab86ff" class="pulse"/>
+              <circle cx="230" cy="50" r="8" fill="#ff7aa8" class="pulse"/>
+              <path d="M70 50H230" stroke="rgba(255,255,255,.18)" stroke-width="2"/>
+            </svg>
+          </div>
+        </article>
+
+        <article class="panel team-card card-pad">
+          <div class="team-top">
+            <div class="team-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="#ffbf69" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <div class="team-tag">Shared Broadcast</div>
+          </div>
+          <h3>Cross-Team Signal</h3>
+          <p>Everybody should now orient around the same rhythm: private routes first, direct ports treated as overlap or debt, reporting visible, and next passes documented.</p>
+          <div class="chip-row"><span class="chip">EOD / EOW</span><span class="chip">Ops Board</span></div>
+          <div class="mini-svg">
+            <svg viewBox="0 0 300 100">
+              <path d="M26 50h248" stroke="rgba(255,255,255,.15)" stroke-width="2"/>
+              <g class="orbit-b">
+                <circle cx="150" cy="50" r="30" fill="none" stroke="#ffbf69" stroke-dasharray="4 8"/>
+              </g>
+              <circle cx="150" cy="50" r="8" fill="#ffbf69" class="pulse"/>
+            </svg>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="routes">
+      <div class="section-head">
+        <div>
+          <h2>Live operator routes</h2>
+          <p>Primary surfaces teams should use now. Legacy direct-port paths belong in cleanup conversations, not in the normal operating model.</p>
+        </div>
+      </div>
+      <div class="route-grid">
+        <a class="panel route-card" href="https://shell.aerocoreos.com" target="_blank" rel="noopener">
+          <div class="chip-row"><span class="chip good">Primary</span><span class="chip">Shell</span></div>
+          <h3>Shell</h3>
+          <p>The active operator entry point for AeroCoreOS.</p>
+          <div class="route-url">https://shell.aerocoreos.com</div>
+        </a>
+        <a class="panel route-card" href="https://avcc.aerocoreos.com" target="_blank" rel="noopener">
+          <div class="chip-row"><span class="chip good">Primary</span><span class="chip">AVCC</span></div>
+          <h3>AVCC</h3>
+          <p>Current command surface and ops control plane.</p>
+          <div class="route-url">https://avcc.aerocoreos.com</div>
+        </a>
+        <a class="panel route-card" href="https://traefik.aerocoreos.com" target="_blank" rel="noopener">
+          <div class="chip-row"><span class="chip good">Primary</span><span class="chip">Private admin</span></div>
+          <h3>Traefik Dashboard</h3>
+          <p>Private dashboard path replacing raw 8083 use.</p>
+          <div class="route-url">https://traefik.aerocoreos.com</div>
+        </a>
+        <a class="panel route-card" href="https://avcc.aerocoreos.com/business-suite/" target="_blank" rel="noopener">
+          <div class="chip-row"><span class="chip good">Primary</span><span class="chip">Business Suite</span></div>
+          <h3>Business Suite</h3>
+          <p>Private AVCC-hosted operator route for business records.</p>
+          <div class="route-url">https://avcc.aerocoreos.com/business-suite/</div>
+        </a>
+        <a class="panel route-card" href="https://avcc.aerocoreos.com/NXCal/" target="_blank" rel="noopener">
+          <div class="chip-row"><span class="chip good">Primary</span><span class="chip">NXCal</span></div>
+          <h3>NXCal</h3>
+          <p>Private frontend/API route for planning, events, and scheduling.</p>
+          <div class="route-url">https://avcc.aerocoreos.com/NXCal/</div>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="tracks">
+      <div class="section-head">
+        <div>
+          <h2>Weekly ByteCast track structure</h2>
+          <p>Use this as the standing internal episode order for weekly alignment, with one segment per major system move.</p>
+        </div>
+      </div>
+      <div class="tracks">
+        <div class="panel track-list">
+          <div class="track-row">
+            <div class="track-num">01</div>
+            <div>
+              <h3>State of the stack</h3>
+              <p>The private aerocoreos.com operator wall is real, and the remaining work is normalization rather than private-surface formation.</p>
+            </div>
+            <div class="track-pill">EOW</div>
+          </div>
+          <div class="track-row">
+            <div class="track-num">02</div>
+            <div>
+              <h3>Private route callout</h3>
+              <p>Reinforce the new primary paths: shell, AVCC, Traefik dashboard, Business Suite, and NXCal.</p>
+            </div>
+            <div class="track-pill">Routes</div>
+          </div>
+          <div class="track-row">
+            <div class="track-num">03</div>
+            <div>
+              <h3>Business Suite progress</h3>
+              <p>Create, edit, and linking flows are in; AVCC-backed persistence is in; delete/archive and richer relationship work remain.</p>
+            </div>
+            <div class="track-pill">Biz</div>
+          </div>
+          <div class="track-row">
+            <div class="track-num">04</div>
+            <div>
+              <h3>NXCal progress</h3>
+              <p>Private routed runtime is in; views and scheduling are in; old 5208/5209 services are now overlap, not the preferred path.</p>
+            </div>
+            <div class="track-pill">Calendar</div>
+          </div>
+          <div class="track-row">
+            <div class="track-num">05</div>
+            <div>
+              <h3>Reporting + portfolio readout</h3>
+              <p>EOD / EOW dashboard and Ops Board are live enough to use, and SOT rollups now support founder-level portfolio review.</p>
+            </div>
+            <div class="track-pill">Ops</div>
+          </div>
+          <div class="track-row">
+            <div class="track-num">06</div>
+            <div>
+              <h3>Next normalization queue</h3>
+              <p>Shell launcher cleanup, n8n normalization, old NXCal retirement decision, deeper Biz ↔ NXCal awareness, and restore-tested backups.</p>
+            </div>
+            <div class="track-pill">Action</div>
+          </div>
+        </div>
+
+        <div class="panel ops-stack">
+          <div class="ops-list">
+            <div class="ops-item">
+              <h3>What teams should do now</h3>
+              <ul>
+                <li>Use the private routes as the normal operator entry points</li>
+                <li>Stop treating raw host ports as the default access path</li>
+                <li>Route new internal references through AVCC or shell where possible</li>
+                <li>Log overlap and launcher drift as cleanup work, not normal behavior</li>
+              </ul>
+            </div>
+            <div class="ops-item">
+              <h3>What leaders should watch</h3>
+              <ul>
+                <li>NXCal acceptance pass after Access auth</li>
+                <li>Remaining `5208`, `5209`, and `5678` retirement decisions</li>
+                <li>Business Suite ↔ NXCal richer context handoff</li>
+                <li>Restore-tested backup proof before claiming full operational safety</li>
+              </ul>
+            </div>
+            <div class="ops-item">
+              <h3>What this page can become next</h3>
+              <ul>
+                <li>Audio-led internal episode hub</li>
+                <li>Role-filtered launch surface by lane</li>
+                <li>Live report snapshot front door</li>
+                <li>Onboarding entry point for internal teams</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="focus">
+      <div class="section-head">
+        <div>
+          <h2>Next-pass focus cards</h2>
+          <p>These are the cleanup items that protect the gains from this week instead of letting the old mode drift back in.</p>
+        </div>
+      </div>
+      <div class="focus-grid">
+        <article class="panel focus-card">
+          <div class="chip-row"><span class="chip warn">High priority</span><span class="chip">Overlap</span></div>
+          <h3>Retire legacy overlap</h3>
+          <p>Make explicit decisions on old NXCal direct-port services and finish n8n normalization so the new private model becomes the default model.</p>
+          <div class="cmd">5208 / 5209 -> retire or keep only as controlled overlap
+5678 -> normalize behind private route / policy</div>
+        </article>
+        <article class="panel focus-card">
+          <div class="chip-row"><span class="chip warn">High priority</span><span class="chip">Shell</span></div>
+          <h3>Normalize shell launch targets</h3>
+          <p>Bring launcher paths and saved layouts fully in line with the private route model so operators stop bouncing between old and new assumptions.</p>
+          <div class="cmd">shell launchers
+saved layouts
+route assumptions
+lane-specific layouts</div>
+        </article>
+        <article class="panel focus-card">
+          <div class="chip-row"><span class="chip warn">Persistent gap</span><span class="chip rose">Safety</span></div>
+          <h3>Finish restore-tested backup proof</h3>
+          <p>Routing is stronger now, but full operational safety still depends on backup and restore proof across the data layer, not just partial evidence.</p>
+          <div class="cmd">backup inventory
+restore test log
+owners
+retention windows</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="launch">
+      <div class="section-head">
+        <div>
+          <h2>Immediate launch modes</h2>
+          <p>Three practical ways to use this page right now, depending on whether you want a briefing surface, a weekly broadcast, or a training front door.</p>
+        </div>
+      </div>
+      <div class="launch-grid">
+        <article class="panel launch-card">
+          <h3>Mode 1 — Weekly briefing surface</h3>
+          <p>Use this page as the standing internal EOW landing page for teams. Replace a few lines weekly and keep the route cards current.</p>
+          <div class="cmd">/internal/bytecast/weekly/index.html</div>
+        </article>
+        <article class="panel launch-card">
+          <h3>Mode 2 — Audio-led internal episode</h3>
+          <p>Add one internal audio block at the top and use the track list as your episode chapter order for leadership or team briefings.</p>
+          <div class="cmd">Intro
+State of the stack
+Business Suite
+NXCal
+Reports + SOT
+Next passes</div>
+        </article>
+        <article class="panel launch-card">
+          <h3>Mode 3 — Team launch front door</h3>
+          <p>Turn each lane card into a guided entry point with docs, routes, confirmation tasks, and role-specific onboarding checkpoints.</p>
+          <div class="cmd">Ops -> shell + AVCC
+Biz -> Business Suite + Reports
+Planner -> NXCal + task/project handoff</div>
+        </article>
+      </div>
+    </section>
+
+    <div class="footer">
+      <div>ByteCast Internal Teams Weekly Update · self-contained HTML with inline animated SVG visuals</div>
+      <div class="pill-note">Updated this week’s operator model, Business Suite, NXCal, reports, and SOT rollup signal</div>
+    </div>
+  </div>
+</body>
+</html>

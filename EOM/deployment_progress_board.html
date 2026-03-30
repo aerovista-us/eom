@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AeroVista / AeroCoreOS Deployment Progress Board</title>
+  <style>
+    :root{
+      --bg:#0a0f1a; --panel:#101827; --panel2:#0f172a; --muted:#91a3b7; --text:#e6eef8;
+      --line:#1f2d44; --good:#22c55e; --warn:#f59e0b; --bad:#ef4444; --info:#38bdf8; --accent:#8b5cf6;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:linear-gradient(180deg,#07101d,#0a0f1a 35%,#0b1220);color:var(--text)}
+    .wrap{max-width:1400px;margin:0 auto;padding:24px}
+    h1,h2,h3{margin:0 0 10px}
+    p{color:var(--muted);line-height:1.5}
+    .hero{display:grid;grid-template-columns:1.3fr .7fr;gap:18px;margin-bottom:18px}
+    .card{background:rgba(16,24,39,.92);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 14px 40px rgba(0,0,0,.25)}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .stat{background:linear-gradient(180deg,#0c1628,#0b1324);border:1px solid var(--line);border-radius:14px;padding:14px}
+    .stat .num{font-size:28px;font-weight:800}
+    .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);font-size:12px;color:#d6e2f0;background:#0b1322}
+    .dot{width:9px;height:9px;border-radius:50%}
+    .good{background:var(--good)} .warn{background:var(--warn)} .bad{background:var(--bad)} .info{background:var(--info)}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .table-wrap{overflow:auto}
+    table{width:100%;border-collapse:collapse;min-width:920px}
+    th,td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+    th{text-align:left;color:#c7d7ea;font-size:13px;background:#0b1322;position:sticky;top:0}
+    td{font-size:14px;color:#e6eef8}
+    .status{font-weight:700}
+    .status.good{color:var(--good)} .status.warn{color:var(--warn)} .status.bad{color:var(--bad)} .status.info{color:var(--info)}
+    .phase{display:grid;gap:10px}
+    .phase-item{padding:12px;border:1px solid var(--line);border-radius:14px;background:#0b1322}
+    .phase-item h4{margin:0 0 8px;font-size:15px}
+    .checklist{margin:8px 0 0;padding-left:18px;color:var(--muted)}
+    .checklist li{margin:6px 0}
+    .bar{height:12px;background:#09111f;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+    .bar > span{display:block;height:100%;background:linear-gradient(90deg,var(--info),var(--accent));width:58%}
+    .small{font-size:12px;color:var(--muted)}
+    .footer{margin-top:18px;font-size:12px;color:var(--muted)}
+    @media (max-width: 980px){
+      .hero,.grid,.stats{grid-template-columns:1fr}
+      .wrap{padding:14px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="card">
+        <div class="pill"><span class="dot info"></span>Current checkpoint aligned to 2026-03-28 / 2026-03-29 operating state</div>
+        <h1 style="margin-top:12px">Deployment Progress Board</h1>
+        <p>Track the migration from mixed direct-port habits to a clean split: <strong>AeroVista = public experience plane</strong> and <strong>AeroCoreOS = private operating plane</strong>. This board is designed for weekly ops reviews, owner check-ins, and route retirement decisions.</p>
+        <div style="margin-top:14px">
+          <div class="small">Normalization progress</div>
+          <div class="bar"><span></span></div>
+          <div class="small" style="margin-top:8px">Estimated state: private surface formed, normalization and retirement still in progress.</div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Scoreboard</h3>
+        <div class="stats">
+          <div class="stat"><div class="small">Stable private paths</div><div class="num">6</div></div>
+          <div class="stat"><div class="small">Critical retirements complete</div><div class="num">4</div></div>
+          <div class="stat"><div class="small">Known legacy overlaps</div><div class="num">4+</div></div>
+          <div class="stat"><div class="small">Priority new routes</div><div class="num">4</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card table-wrap">
+      <h2>Domain and Route Tracking</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Domain / Route</th>
+            <th>Purpose</th>
+            <th>Audience</th>
+            <th>Status</th>
+            <th>Next Safe Move</th>
+            <th>Owner</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>shell.aerocoreos.com</td><td>Primary shell entry</td><td>Internal operators</td><td class="status good">Live canonical</td><td>Keep as default launch point; remove direct-port habits</td><td>Platform</td></tr>
+          <tr><td>avcc.aerocoreos.com</td><td>Command center / internal backend</td><td>Internal operators</td><td class="status good">Live canonical</td><td>Keep as control hub for all routed admin modules</td><td>Platform</td></tr>
+          <tr><td>traefik.aerocoreos.com</td><td>Private infra dashboard</td><td>Infra/admin</td><td class="status good">Live canonical</td><td>Keep behind Access; document router ownership</td><td>Infra</td></tr>
+          <tr><td>avcc.aerocoreos.com/business-suite/</td><td>Business Suite operator surface</td><td>Internal operators</td><td class="status good">Live preferred route</td><td>Deepen record-to-calendar context and remove old access paths</td><td>Ops Apps</td></tr>
+          <tr><td>shell.aerocoreos.com/business-suite/</td><td>Shell embedded Business Suite</td><td>Internal operators</td><td class="status good">Live embedded route</td><td>Keep as shell launcher target; validate same-origin behaviors</td><td>Ops Apps</td></tr>
+          <tr><td>avcc.aerocoreos.com/NXCal/</td><td>Private NXCal planner + app</td><td>Internal operators</td><td class="status good">Live preferred route</td><td>Run acceptance pass, then retire legacy ports 5208/5209</td><td>Platform + Ops</td></tr>
+          <tr><td>n8n.aerocoreos.com</td><td>Automation control</td><td>Internal operators</td><td class="status good">Live private route</td><td>Document canonical entry and remove old host-bind habits</td><td>Automation</td></tr>
+          <tr><td>training.aerovista.us</td><td>Main training portal</td><td>Learners / employees / clients</td><td class="status warn">Planned</td><td>Create learner-facing landing, route all training entry here</td><td>Learning</td></tr>
+          <tr><td>bytecast.aerovista.us</td><td>Immersive learner/player experience</td><td>Learners</td><td class="status warn">Planned</td><td>Publish polished player/PWA experience and connect progress flow</td><td>Learning + Media</td></tr>
+          <tr><td>avcc.aerocoreos.com/training/</td><td>Training admin / authoring / reporting</td><td>Managers / internal operators</td><td class="status warn">Planned</td><td>Stand up private admin surface for assignments, content ops, reporting</td><td>Learning Ops</td></tr>
+          <tr><td>avcc.aerocoreos.com/reports/</td><td>EOD/EOW / Ops dashboards</td><td>Managers / operators</td><td class="status warn">Partial</td><td>Normalize all reporting under one route; improve regeneration</td><td>Reporting</td></tr>
+          <tr><td>avcc.aerocoreos.com/portfolio/</td><td>Portfolio intelligence layer</td><td>Leadership / operators</td><td class="status warn">Planned</td><td>Use SOT rollups and lane review as primary input</td><td>Strategy</td></tr>
+          <tr><td>avcc.aerocoreos.com/sot/</td><td>SOT registry / rollup viewer</td><td>Internal operators</td><td class="status warn">Planned</td><td>Expose canonical truth views, not raw data folders</td><td>Platform</td></tr>
+          <tr><td>store.aerovista.us</td><td>Public storefront</td><td>Customers</td><td class="status info">Public lane</td><td>Keep public; split admin to private route if needed</td><td>Commerce</td></tr>
+          <tr><td>rydesync.aerovista.us</td><td>Public RydeSync app entry</td><td>Users / clients</td><td class="status info">Public lane</td><td>Pair with private admin under AVCC or admin hostname</td><td>Product</td></tr>
+          <tr><td>echoverse.aerovista.us</td><td>Public audio / album / media experience</td><td>Public / clients</td><td class="status info">Public lane</td><td>Keep consumer experience public; publishing tools private</td><td>Media</td></tr>
+          <tr><td>Legacy 5208 / 5209</td><td>Old NXCal direct ports</td><td>Internal only</td><td class="status bad">Overlap / retire</td><td>Retire after acceptance pass on routed NXCal</td><td>Platform</td></tr>
+          <tr><td>Legacy 3001 / 3003 / 8083 / 3010 habits</td><td>Old direct-bind operating model</td><td>Internal only</td><td class="status bad">Retire mentally + operationally</td><td>Enforce domain-first access; update docs and shortcuts</td><td>All owners</td></tr>
+          <tr><td>Other old raw ports</td><td>Unnormalized internal tools</td><td>Internal only</td><td class="status bad">Needs sweep</td><td>Create route/retire list and clear by priority</td><td>Infra</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid" style="margin-top:18px">
+      <div class="card">
+        <h2>Safety-First Phase Plan</h2>
+        <div class="phase">
+          <div class="phase-item">
+            <h4>Phase 1 — Freeze the Canonical Map</h4>
+            <p>Define which route is the official entry for each tool. Stop adding new raw-port habits.</p>
+            <ul class="checklist">
+              <li>Declare canonical internal and public routes</li>
+              <li>Update launcher links, bookmarks, docs</li>
+              <li>Label legacy endpoints as temporary only</li>
+            </ul>
+          </div>
+          <div class="phase-item">
+            <h4>Phase 2 — Stand Up Missing Destinations</h4>
+            <p>Create the training and portfolio destinations before forcing cutovers.</p>
+            <ul class="checklist">
+              <li>training.aerovista.us</li>
+              <li>bytecast.aerovista.us</li>
+              <li>avcc.aerocoreos.com/training/</li>
+              <li>avcc.aerocoreos.com/portfolio/</li>
+            </ul>
+          </div>
+          <div class="phase-item">
+            <h4>Phase 3 — Acceptance and Parallel Validation</h4>
+            <p>Run the new routes in parallel just long enough to validate usage, data, and auth.</p>
+            <ul class="checklist">
+              <li>Operator test scripts</li>
+              <li>Access / same-origin validation</li>
+              <li>Read / write / rollback checks</li>
+            </ul>
+          </div>
+          <div class="phase-item">
+            <h4>Phase 4 — Controlled Retirement</h4>
+            <p>Retire old ports only after validation is documented.</p>
+            <ul class="checklist">
+              <li>Kill old containers or host binds</li>
+              <li>Remove old launch links</li>
+              <li>Publish retire log and fallback notes</li>
+            </ul>
+          </div>
+          <div class="phase-item">
+            <h4>Phase 5 — Backup / Restore Proof</h4>
+            <p>Prove the stack survives failure before calling it normalized.</p>
+            <ul class="checklist">
+              <li>Restore-tested DB snapshots</li>
+              <li>Service recovery drill</li>
+              <li>Documented recovery owner and commands</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Weekly Team Review Script</h2>
+        <p><strong>1.</strong> What moved to a canonical route this week?</p>
+        <p><strong>2.</strong> What still depends on direct ports?</p>
+        <p><strong>3.</strong> Which public surfaces are ready for branded launch?</p>
+        <p><strong>4.</strong> Which private surfaces still need Access, docs, or testing?</p>
+        <p><strong>5.</strong> What can be safely retired next week?</p>
+        <hr style="border:none;border-top:1px solid var(--line);margin:16px 0">
+        <h3>Decision Guardrails</h3>
+        <ul class="checklist">
+          <li>Do not retire a legacy path before acceptance and rollback notes exist.</li>
+          <li>Do not mix public learner/product links into the private operating plane unless there is a clear reason.</li>
+          <li>Do not create a new hostname unless it reduces confusion or improves security.</li>
+          <li>Prefer AVCC-routed modules before spawning extra admin subdomains.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer">Built for weekly ops review. Suggested update rhythm: every Friday after route validation and before retirements.</div>
+  </div>
+</body>
+</html>
